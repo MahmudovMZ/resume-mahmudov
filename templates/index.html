@@ -1,0 +1,33 @@
+{{define "title"}}{{t "Muhammad Mahmudov, Go backend developer" "Мухаммад Махмудов, Go backend-разработчик"}}{{end}}
+{{define "content"}}
+<section class="hero">
+<h1>{{t "Muhammad Mahmudov" "Мухаммад Махмудов"}}<br>{{t "Go backend developer" "Go-разработчик"}}</h1>
+<div class="split">
+<p class="lead">{{t "I build Go services that keep working when something fails, and send patches to open-source infrastructure projects." "Пишу на Go сервисы, которые продолжают работать, когда что-то падает, и отправляю патчи в открытые инфраструктурные проекты."}}</p>
+<dl class="facts">
+<div><dt>{{t "Looking for" "Ищу"}}</dt><dd>{{t "Junior Go role, remote or with relocation" "Junior Go, удалённо или с переездом"}}</dd></div>
+<div><dt>{{t "Based in" "Живу"}}</dt><dd>{{t "Dushanbe, Tajikistan (UTC+5)" "Душанбе, Таджикистан (UTC+5)"}}</dd></div>
+<div><dt>{{t "Speaks" "Языки"}}</dt><dd>{{t "Tajik, Russian, conversational English" "Таджикский, русский, разговорный английский"}}</dd></div>
+</dl>
+</div>
+<p class="actions"><a class="button" href="{{.Root}}assets/Muhammad-Mahmudov-CV-{{.Lang}}.pdf" download>{{t "Download CV" "Скачать резюме"}}</a><a class="link" href="portfolio.html">{{t "See the portfolio" "Смотреть проекты"}}</a></p>
+</section>
+<section>
+<h2>{{t "Open source" "Открытый код"}}</h2>
+{{template "pull-requests" .}}
+</section>
+<section>
+<div class="split end"><h2>sso-auth</h2><p>{{t "My open-source Go library for registration and login. Pick a request and watch where it goes." "Моя открытая библиотека на Go для регистрации и входа. Выберите запрос и посмотрите, куда он дойдёт."}}</p></div>
+{{template "login-route" .}}
+<p><a class="link" href="portfolio.html#sso-auth">{{t "How it is built" "Как устроена"}}</a></p>
+</section>
+<section class="split">
+<h2>faizapp</h2>
+<div><p class="lead">{{t "A Telegram bot that collects photo reports from field teams, counts them and sends daily reports on schedule. If a worker stops halfway, the photo is picked up by another one." "Telegram-бот, который собирает фотоотчёты полевых команд, считает их и по расписанию отправляет дневные отчёты. Если воркер упал на полпути, фото подхватит другой."}}</p>
+<p><a class="link" href="portfolio.html#faizapp">{{t "What works and what is next" "Что готово и что дальше"}}</a></p></div>
+</section>
+<section>
+<h2>{{t "Experience" "Опыт"}}</h2>
+<div class="rows"><div class="row"><span>{{t "Since June 2026" "С июня 2026"}}</span><b>Visor</b><p>{{t "Junior Go developer. Offline service of a business system: Windows installer, background services, release delivery." "Junior Go-разработчик. Офлайн-сервис бизнес-системы: установщик для Windows, фоновые службы, доставка релизов."}}</p></div></div>
+</section>
+{{end}}

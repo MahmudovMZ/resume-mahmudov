@@ -1,0 +1,27 @@
+{{define "title"}}{{t "CV, Muhammad Mahmudov" "Резюме, Мухаммад Махмудов"}}{{end}}
+{{define "content"}}
+<section class="hero"><h1>{{t "CV" "Резюме"}}</h1>
+<p class="actions"><a class="button" href="{{.Root}}assets/Muhammad-Mahmudov-CV-{{.Lang}}.pdf" download>{{t "Download PDF in English" "Скачать PDF на русском"}}</a><a class="link" lang="{{t "ru" "en"}}" href="{{.Root}}assets/Muhammad-Mahmudov-CV-{{t "ru" "en"}}.pdf" download>{{t "Скачать на русском" "Download in English"}}</a></p></section>
+<article class="sheet">
+<header><div><h2>{{t "Muhammad Mahmudov" "Мухаммад Махмудов"}}</h2><p>{{t "Go backend developer" "Go backend-разработчик"}}</p></div>
+<p>{{t "Dushanbe, UTC+5" "Душанбе, UTC+5"}}<br><a href="mailto:mahmudi200102@gmail.com">mahmudi200102@gmail.com</a><br><a href="https://t.me/ibnmahmud08">t.me/ibnmahmud08</a><br><a href="https://github.com/MahmudovMZ">github.com/MahmudovMZ</a></p></header>
+<h3>{{t "Experience" "Опыт"}}</h3>
+<dl><div><dt>Visor</dt><dd>{{t "Junior Go developer, since June 2026. Offline service of a business system. Built its Windows installer in Go, which downloads the current release during setup; automatic start and recovery of the service." "Junior Go-разработчик, с июня 2026. Офлайн-сервис бизнес-системы. Написал на Go установщик для Windows, который при установке скачивает актуальный релиз; автозапуск и восстановление службы."}}</dd></div></dl>
+<h3>{{t "Open source" "Открытый код"}}</h3>
+<dl>
+<div><dt>kumo</dt><dd>{{t "Two merged pull requests in an AWS emulator written in Go: " "Два принятых PR в эмулятор AWS на Go: "}}<a href="https://github.com/sivchari/kumo/pull/1268">{{t "secret replication" "репликация секретов"}}</a>{{t " and " " и "}}<a href="https://github.com/sivchari/kumo/pull/1269">{{t "tag length limits" "лимиты длины тегов"}}</a>.</dd></div>
+<div><dt>gVisor, Cadence, NanoMDM</dt><dd>{{t "Pull requests in review: " "PR на ревью: "}}<a href="https://github.com/gvisor/gvisor/pull/18101">{{t "TCP bind test" "тест TCP bind"}}</a>, <a href="https://github.com/cadence-workflow/cadence/pull/8974">{{t "fuzz tests for mappers" "фаззинг-тесты мапперов"}}</a>, <a href="https://github.com/micromdm/nanomdm/pull/306">{{t "PostgreSQL tests in CI" "тесты PostgreSQL в CI"}}</a>.</dd></div>
+</dl>
+<h3>{{t "Projects" "Проекты"}}</h3>
+<dl>
+<div><dt><a href="https://github.com/MahmudovMZ/sso-auth">sso-auth</a></dt><dd>{{t "Open-source Go library for registration and JWT login. Storage behind a two-method interface, exported errors, tests with the race detector, 70% coverage gate in CI." "Открытая библиотека на Go для регистрации и входа по JWT. Хранилище за интерфейсом из двух методов, экспортируемые ошибки, тесты с race detector, порог покрытия 70% в CI."}}</dd></div>
+<div><dt>faizapp</dt><dd>{{t "Telegram bot in Go and PostgreSQL that collects photo reports and sends daily summaries. Durable queue with SKIP LOCKED, parallel workers, retries, integration tests on a real database. Private code." "Telegram-бот на Go и PostgreSQL: собирает фотоотчёты и отправляет дневные сводки. Надёжная очередь на SKIP LOCKED, параллельные воркеры, ретраи, интеграционные тесты на реальной базе. Код закрыт."}}</dd></div>
+</dl>
+<h3>{{t "Skills" "Навыки"}}</h3>
+<dl><div><dt>{{t "In projects" "В проектах"}}</dt><dd>Go, PostgreSQL, JWT, {{t "testing" "тестирование"}}, GitHub Actions, Git, Linux</dd></div><div><dt>{{t "From courses" "С курсов"}}</dt><dd>Redis, gRPC, Docker</dd></div></dl>
+<h3>{{t "Education" "Образование"}}</h3>
+<dl><div><dt>Humo Bank Academy</dt><dd>{{t "Go backend course, June 2026" "Курс Go Backend, июнь 2026"}}</dd></div><div><dt>{{t "Finance and Credit" "Финансы и кредит"}}</dt><dd>{{t "Bachelor’s degree, part-time, expected May 2028" "Бакалавриат, заочно, выпуск в мае 2028"}}</dd></div></dl>
+<h3>{{t "Languages" "Языки"}}</h3>
+<p>{{t "Tajik (native), Russian (fluent), English (conversational, reads technical documentation)" "Таджикский (родной), русский (свободно), английский (разговорный, читаю техническую документацию)"}}</p>
+</article>
+{{end}}

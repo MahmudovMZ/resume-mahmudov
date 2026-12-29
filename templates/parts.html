@@ -1,0 +1,41 @@
+{{define "login-route"}}
+<div class="route" id="login-route" data-case="ok">
+<div class="chips" role="group" aria-label="{{t "Send a login with" "Отправить логин"}}">
+<span>{{t "Send a login with" "Отправить логин:"}}</span>
+<button type="button" data-case="ok" aria-pressed="true" data-result="{{t "Result: a signed JWT, valid for 24 hours" "Результат: подписанный JWT на 24 часа"}}">{{t "Correct password" "Верный пароль"}}</button>
+<button type="button" data-case="wrong" aria-pressed="false" data-result="{{t "Result: invalid credentials, stopped at compare hash" "Результат: неверные данные, остановка на сравнении хеша"}}">{{t "Wrong password" "Неверный пароль"}}</button>
+<button type="button" data-case="unknown" aria-pressed="false" data-result="{{t "Result: invalid credentials, stopped at find user" "Результат: неверные данные, остановка на поиске"}}">{{t "Unknown email" "Неизвестный email"}}</button>
+<button type="button" data-case="empty" aria-pressed="false" data-result="{{t "Result: input error, stopped at validate" "Результат: ошибка ввода, остановка на проверке"}}">{{t "Empty email" "Пустой email"}}</button>
+</div>
+<p class="hidden" id="route-result" aria-live="polite"></p>
+<svg class="wide" viewBox="0 0 1120 280" aria-hidden="true">
+<path class="line" d="M14 92H1106"/>
+<path class="branch" d="M450.8 92V212Q450.8 236 426.8 236H358M669.2 92V212Q669.2 236 693.2 236H948M887.6 92V212Q887.6 236 911.6 236H948"/>
+<path class="live" pathLength="1" d="M14 92H1106"/>
+<g class="nodes">
+<circle data-on="ok wrong unknown empty" cx="14" cy="92" r="8.5"/><circle data-on="ok wrong unknown empty" cx="232.4" cy="92" r="8.5"/><circle data-on="ok wrong unknown empty" cx="450.8" cy="92" r="8.5"/><circle data-on="ok wrong unknown" cx="669.2" cy="92" r="8.5"/><circle data-on="ok wrong" cx="887.6" cy="92" r="8.5"/><circle data-end="ok" cx="1106" cy="92" r="8.5"/>
+<circle class="side" data-end="empty" cx="358" cy="236" r="7.5"/><circle class="side" data-end="wrong unknown" cx="948" cy="236" r="8.5"/>
+</g>
+<g class="name"><text x="0" y="24">{{t "Request" "Запрос"}}</text><text x="232.4" y="24" text-anchor="middle">{{t "Normalise" "Нормализация"}}</text><text x="450.8" y="24" text-anchor="middle">{{t "Validate" "Проверка"}}</text><text x="669.2" y="24" text-anchor="middle">{{t "Find user" "Поиск"}}</text><text x="887.6" y="24" text-anchor="middle">{{t "Compare hash" "Сравнение хеша"}}</text><text x="1120" y="24" text-anchor="end">{{t "Sign token" "Токен"}}</text><text class="side-name" x="970" y="242">{{t "Invalid credentials" "Неверные данные"}}</text></g>
+<g class="note"><text x="0" y="48">{{t "email and password" "email и пароль"}}</text><text x="232.4" y="48" text-anchor="middle">{{t "trim, lower-case" "пробелы, регистр"}}</text><text x="450.8" y="48" text-anchor="middle">{{t "before any storage call" "до обращения к базе"}}</text><text x="669.2" y="48" text-anchor="middle">{{t "your database" "ваша база"}}</text><text x="887.6" y="48" text-anchor="middle">bcrypt</text><text x="1120" y="48" text-anchor="end">{{t "JWT, valid 24 hours" "JWT на 24 часа"}}</text><text x="358" y="270" text-anchor="middle">{{t "Four separate input errors" "Четыре отдельные ошибки ввода"}}</text><text x="683" y="164">{{t "no such user" "нет такого"}}</text><text x="902" y="164">{{t "wrong password" "неверный пароль"}}</text></g>
+</svg>
+<ol class="tall">
+<li data-on="ok wrong unknown empty"><b>{{t "Request" "Запрос"}}</b><span>{{t "email and password" "email и пароль"}}</span></li>
+<li data-on="ok wrong unknown empty"><b>{{t "Normalise" "Нормализация"}}</b><span>{{t "trim, lower-case" "пробелы, регистр"}}</span></li>
+<li data-on="ok wrong unknown empty" data-end="empty"><b>{{t "Validate" "Проверка"}}</b><span>{{t "before any storage call" "до обращения к базе"}}</span><i>{{t "Stops here with one of four input errors" "Здесь остановит одна из четырёх ошибок ввода"}}</i></li>
+<li data-on="ok wrong unknown" data-end="unknown"><b>{{t "Find user" "Поиск пользователя"}}</b><span>{{t "your database" "ваша база"}}</span><i>{{t "No such user: invalid credentials" "Нет такого: неверные данные"}}</i></li>
+<li data-on="ok wrong" data-end="wrong"><b>{{t "Compare hash" "Сравнение хеша"}}</b><span>bcrypt</span><i>{{t "Wrong password: invalid credentials" "Неверный пароль: неверные данные"}}</i></li>
+<li data-on="ok" data-end="ok"><b>{{t "Sign token" "Токен"}}</b><span>{{t "JWT, valid 24 hours" "JWT на 24 часа"}}</span></li>
+</ol>
+</div>
+{{end}}
+
+{{define "pull-requests"}}
+<div class="rows prs">
+<div class="row"><span class="status merged">{{t "Merged" "Принят"}}</span><b>kumo</b><p><a href="https://github.com/sivchari/kumo/pull/1268">{{t "Secret replication for Secrets Manager" "Репликация секретов в Secrets Manager"}}</a> {{t "in an AWS emulator written in Go." "в эмуляторе AWS на Go."}}</p></div>
+<div class="row"><span class="status merged">{{t "Merged" "Принят"}}</span><b>kumo</b><p><a href="https://github.com/sivchari/kumo/pull/1269">{{t "Tag length in characters, not bytes" "Длина тегов в символах, а не в байтах"}}</a>{{t ". Non-Latin tags were rejected too early." ". Теги не на латинице отклонялись раньше лимита."}}</p></div>
+<div class="row" data-pr="cadence-workflow/cadence/pulls/8974"><span class="status" data-merged="{{t "Merged" "Принят"}}">{{t "In review" "На ревью"}}</span><b>Cadence</b><p><a href="https://github.com/cadence-workflow/cadence/pull/8974">{{t "Fuzz tests for the config store mappers" "Фаззинг-тесты мапперов config store"}}</a>{{t ". They catch a field lost in conversion." ". Ловят поле, потерянное при конвертации."}}</p></div>
+<div class="row" data-pr="gvisor/gvisor/pulls/18101"><span class="status" data-merged="{{t "Merged" "Принят"}}">{{t "In review" "На ревью"}}</span><b>gVisor</b><p><a href="https://github.com/gvisor/gvisor/pull/18101">{{t "Test for the NIC ID that TCP bind records" "Тест на NIC ID, который запоминает TCP bind"}}</a>{{t ", for IPv4 and IPv6." ", для IPv4 и IPv6."}}</p></div>
+<div class="row" data-pr="micromdm/nanomdm/pulls/306"><span class="status" data-merged="{{t "Merged" "Принят"}}">{{t "In review" "На ревью"}}</span><b>NanoMDM</b><p><a href="https://github.com/micromdm/nanomdm/pull/306">{{t "PostgreSQL storage tests in CI" "Тесты хранилища PostgreSQL в CI"}}</a>{{t ", and a fix for a test that failed on its second run." " и починка теста, который падал при втором запуске."}}</p></div>
+</div>
+{{end}}

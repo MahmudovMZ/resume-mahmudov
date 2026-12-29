@@ -1,48 +1,17 @@
-# Personal Resume Website
+# Resume site
 
-This repository contains the source code for my personal portfolio and resume website, hosted via GitHub Pages.
+Static site for GitHub Pages: https://mahmudovmz.github.io/resume-mahmudov/
 
-🌐 Live Demo: [mahmudovmz.github.io/resume-mahmudov/](https://mahmudovmz.github.io/resume-mahmudov/)
+Four pages in English (root) and Russian (`ru/`). No backend.
 
----
+## Change the content
 
-## 🚀 Overview
+1. Edit `templates/`. Each text sits next to its translation: `{{t "English" "Русский"}}`.
+2. Run `go run .` and commit the generated HTML too, because GitHub Pages serves it as is.
+3. If the CV changed, open `cv.html` and `ru/cv.html` in Chrome, print each to PDF (A4, no headers and footers) and replace the files in `assets/`.
 
-A clean, responsive, and performance-optimized resume website designed to showcase my technical skills, professional experience, projects, and educational background. Built with a focus on modern web standards, accessibility, and fast loading times.
+## What runs in the browser
 
-## 🛠️ Tech Stack & Tools
+`assets/main.js` handles the theme, copying the email, the clock and the login route. It also asks the GitHub API whether the pull requests marked "In review" have been merged. Without JavaScript the pages still show all the content.
 
-- Frontend: HTML5, CSS3 (Modern layout techniques like Flexbox/Grid, Responsive Design)
-- Hosting/Deployment: GitHub Pages
-- Version Control: Git & GitHub
-
-## 📂 Features
-
-- Responsive Design: Fully optimized for desktops, tablets, and mobile devices.
-- Clean Typography: Structured hierarchy for effortless reading by recruiters.
-- Direct Links: Quick access to my GitHub profile, LinkedIn, email, and live project demos.
-- Print-Friendly: Optimized CSS styles for saving/printing the page as a clean PDF resume.
-
-## 💻 Local Development
-
-If you want to clone this repository and run it locally:
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/mahmudovmz/resume-mahmudov.git
-```
-
-2. Navigate to the project directory:
-
-```bash
-cd resume-mahmudov
-```
-
-3. Open the project:
-
-Simply open the index.html file in your prefered web browser, or use a local development server like VS Code's Live Server extension
-
-## 📄 License
-
-This project is open-source and availible under the MIT License. Fell free to use it as a template for your own resume!
+Fonts: Golos Text and Sofia Sans Condensed, licences in `assets/fonts/`.

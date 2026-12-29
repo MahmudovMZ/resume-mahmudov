@@ -1,0 +1,51 @@
+{{define "title"}}{{t "Portfolio, Muhammad Mahmudov" "Проекты, Мухаммад Махмудов"}}{{end}}
+{{define "content"}}
+<section class="hero"><h1>{{t "Portfolio" "Проекты"}}</h1><p class="lead">{{t "Two projects and the decisions behind them." "Два проекта и решения, которые за ними стоят."}}</p></section>
+<section id="sso-auth">
+<div class="split end"><h2>sso-auth</h2><p>{{t "A small Go library for registration, password hashing and JWT login. You bring the database, it does the rest." "Небольшая библиотека на Go: регистрация, хеширование паролей и вход по JWT. База ваша, остальное делает она."}}</p></div>
+{{template "login-route" .}}
+<div class="three">
+<div><h3>{{t "One error for two failures" "Одна ошибка на два случая"}}</h3><p>{{t "An unknown email and a wrong password return the same error with the same text." "Неизвестный email и неверный пароль возвращают одну и ту же ошибку с одним текстом."}}</p></div>
+<div><h3>{{t "Any database" "Любая база"}}</h3><p>{{t "Storage is an interface with two methods. The library never imports a driver or a web framework." "Хранилище это интерфейс из двух методов. Библиотека не тянет ни драйвер, ни веб-фреймворк."}}</p></div>
+<div><h3>{{t "Validation comes first" "Сначала проверка"}}</h3><p>{{t "Bad input is rejected before hashing or storage. Passwords over 72 bytes are refused, because that is the bcrypt limit." "Плохой ввод отсекается до хеширования и базы. Пароли длиннее 72 байт не принимаются: это предел bcrypt."}}</p></div>
+</div>
+<div class="code-split">
+<pre tabindex="0"><code>service, err := auth.New(storage, os.Getenv("JWT_SECRET"))
+
+token, err := service.Login(ctx, email, password)
+if errors.Is(err, models.ErrInvalidCredentials) {
+    // {{t "unknown email or wrong password" "неизвестный email или неверный пароль"}}
+}</code></pre>
+<dl class="facts">
+<div><dt>{{t "Version" "Версия"}}</dt><dd>{{t "0.4.0, MIT licence" "0.4.0, лицензия MIT"}}</dd></div>
+<div><dt>{{t "Every change" "Каждый PR"}}</dt><dd>{{t "Tests with the race detector, vet, vulnerability check" "Тесты с race detector, vet, проверка уязвимостей"}}</dd></div>
+<div><dt>{{t "Coverage" "Покрытие"}}</dt><dd>{{t "Build fails below 70%" "Ниже 70% сборка падает"}}</dd></div>
+</dl>
+</div>
+<p class="actions"><a class="button" href="https://github.com/MahmudovMZ/sso-auth">{{t "Open on GitHub" "Открыть на GitHub"}}</a><a class="link" href="https://pkg.go.dev/github.com/MahmudovMZ/sso-auth">{{t "Documentation on pkg.go.dev" "Документация на pkg.go.dev"}}</a></p>
+</section>
+<section id="faizapp">
+<div class="split end"><h2>faizapp</h2><p>{{t "Field teams send photos to Telegram groups every day. The bot collects and counts them, then sends reports on schedule. It is being prepared for a pilot." "Полевые команды каждый день шлют фото в группы Telegram. Бот собирает их, считает и по расписанию отправляет отчёты. Сейчас готовится пилот."}}</p></div>
+<div class="route">
+<svg class="wide" viewBox="0 0 1120 120" aria-hidden="true">
+<path class="line" d="M14 92H833"/><path class="line next" d="M845 92H1092"/>
+<g class="nodes done"><circle cx="14" cy="92" r="8.5"/><circle cx="287" cy="92" r="8.5"/><circle cx="560" cy="92" r="8.5"/><circle cx="833" cy="92" r="8.5"/></g><g class="nodes"><circle cx="1106" cy="92" r="8.5"/></g>
+<g class="name"><text x="0" y="24">{{t "Photo sent" "Фото"}}</text><text x="287" y="24" text-anchor="middle">{{t "Saved to queue" "В очереди"}}</text><text x="560" y="24" text-anchor="middle">{{t "Counted" "Посчитано"}}</text><text x="833" y="24" text-anchor="middle">{{t "Daily report" "Дневной отчёт"}}</text><text x="1120" y="24" text-anchor="end">{{t "Web panel" "Веб-панель"}}</text></g>
+<g class="note"><text x="0" y="48">{{t "posted in Telegram" "пришло в Telegram"}}</text><text x="287" y="48" text-anchor="middle">{{t "survives a restart" "переживёт рестарт"}}</text><text x="560" y="48" text-anchor="middle">{{t "duplicates rejected" "без дублей"}}</text><text x="833" y="48" text-anchor="middle">{{t "sent on schedule" "по расписанию"}}</text><text x="1120" y="48" text-anchor="end">{{t "who is late, at a glance" "кто опоздал, с одного взгляда"}}</text></g>
+</svg>
+<ol class="tall plain">
+<li class="done"><b>{{t "Photo sent" "Фото"}}</b><span>{{t "posted in Telegram" "пришло в Telegram"}}</span></li>
+<li class="done"><b>{{t "Saved to queue" "В очереди"}}</b><span>{{t "survives a restart" "переживёт рестарт"}}</span></li>
+<li class="done"><b>{{t "Counted" "Посчитано"}}</b><span>{{t "duplicates rejected" "без дублей"}}</span></li>
+<li class="done last-done"><b>{{t "Daily report" "Дневной отчёт"}}</b><span>{{t "sent on schedule" "по расписанию"}}</span></li>
+<li><b>{{t "Web panel" "Веб-панель"}}</b><span>{{t "who is late, at a glance" "кто опоздал, с одного взгляда"}}</span></li>
+</ol>
+<p class="legend"><span>{{t "Built" "Готово"}}</span><span class="next">{{t "Next" "Дальше"}}</span></p>
+</div>
+<div class="three">
+<div><h3>{{t "Saved before processed" "Сначала сохранить"}}</h3><p>{{t "The target is 2,000 to 3,000 photos a day. Each one becomes a row in PostgreSQL before any processing starts." "Цель: 2 000–3 000 фото в день. Каждое становится строкой в PostgreSQL ещё до обработки."}}</p></div>
+<div><h3>{{t "Workers can stop" "Воркер может упасть"}}</h3><p>{{t "Four workers claim jobs with SKIP LOCKED. If one stops, its lock expires and another takes over. After five failed attempts the job is set aside." "Четыре воркера берут задачи через SKIP LOCKED. Если один упал, лок истекает и задачу берёт другой. После пяти неудач она откладывается."}}</p></div>
+<div><h3>{{t "Private code" "Закрытый код"}}</h3><p>{{t "The repository is closed. I am glad to walk through the design on a call." "Репозиторий закрыт. Архитектуру покажу и разберу на созвоне."}}</p></div>
+</div>
+</section>
+{{end}}

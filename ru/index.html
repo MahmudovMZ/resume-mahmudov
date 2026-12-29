@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мухаммад Махмудов, Go backend-разработчик</title>
+<meta name="description" content="Go backend-разработчик из Душанбе. Принятые патчи в kumo, открытая библиотека авторизации, продакшен на Go в Visor.">
+<meta property="og:title" content="Мухаммад Махмудов, Go backend-разработчик">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="../index.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+try { var saved = localStorage.getItem('theme'); if (saved) document.documentElement.dataset.theme = saved } catch (e) {}
+</script>
+<script src="../assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">К содержанию</a>
+<div class="page">
+<nav class="menu" aria-label="Главное меню">
+<ul>
+<li><a href="index.html" aria-current="page">Главная</a></li>
+<li><a href="portfolio.html">Проекты</a></li>
+<li><a href="about.html">Обо мне</a></li>
+<li><a href="cv.html">Резюме</a></li>
+</ul>
+</nav>
+<div class="column">
+<div class="top">
+<span class="top-name">Мухаммад Махмудов</span>
+<a href="../index.html" lang="en">English</a><b>Русский</b>
+<button type="button" id="theme" data-dark="Тёмная тема" data-light="Светлая тема" hidden></button>
+</div>
+<main id="content">
+
+<section class="hero">
+<h1>Мухаммад Махмудов<br>Go-разработчик</h1>
+<div class="split">
+<p class="lead">Пишу на Go сервисы, которые продолжают работать, когда что-то падает, и отправляю патчи в открытые инфраструктурные проекты.</p>
+<dl class="facts">
+<div><dt>Ищу</dt><dd>Junior Go, удалённо или с переездом</dd></div>
+<div><dt>Живу</dt><dd>Душанбе, Таджикистан (UTC&#43;5)</dd></div>
+<div><dt>Языки</dt><dd>Таджикский, русский, разговорный английский</dd></div>
+</dl>
+</div>
+<p class="actions"><a class="button" href="../assets/Muhammad-Mahmudov-CV-ru.pdf" download>Скачать резюме</a><a class="link" href="portfolio.html">Смотреть проекты</a></p>
+</section>
+<section>
+<h2>Открытый код</h2>
+
+<div class="rows prs">
+<div class="row"><span class="status merged">Принят</span><b>kumo</b><p><a href="https://github.com/sivchari/kumo/pull/1268">Репликация секретов в Secrets Manager</a> в эмуляторе AWS на Go.</p></div>
+<div class="row"><span class="status merged">Принят</span><b>kumo</b><p><a href="https://github.com/sivchari/kumo/pull/1269">Длина тегов в символах, а не в байтах</a>. Теги не на латинице отклонялись раньше лимита.</p></div>
+<div class="row" data-pr="cadence-workflow/cadence/pulls/8974"><span class="status" data-merged="Принят">На ревью</span><b>Cadence</b><p><a href="https://github.com/cadence-workflow/cadence/pull/8974">Фаззинг-тесты мапперов config store</a>. Ловят поле, потерянное при конвертации.</p></div>
+<div class="row" data-pr="gvisor/gvisor/pulls/18101"><span class="status" data-merged="Принят">На ревью</span><b>gVisor</b><p><a href="https://github.com/gvisor/gvisor/pull/18101">Тест на NIC ID, который запоминает TCP bind</a>, для IPv4 и IPv6.</p></div>
+<div class="row" data-pr="micromdm/nanomdm/pulls/306"><span class="status" data-merged="Принят">На ревью</span><b>NanoMDM</b><p><a href="https://github.com/micromdm/nanomdm/pull/306">Тесты хранилища PostgreSQL в CI</a> и починка теста, который падал при втором запуске.</p></div>
+</div>
+
+</section>
+<section>
+<div class="split end"><h2>sso-auth</h2><p>Моя открытая библиотека на Go для регистрации и входа. Выберите запрос и посмотрите, куда он дойдёт.</p></div>
+
+<div class="route" id="login-route" data-case="ok">
+<div class="chips" role="group" aria-label="Отправить логин">
+<span>Отправить логин:</span>
+<button type="button" data-case="ok" aria-pressed="true" data-result="Результат: подписанный JWT на 24 часа">Верный пароль</button>
+<button type="button" data-case="wrong" aria-pressed="false" data-result="Результат: неверные данные, остановка на сравнении хеша">Неверный пароль</button>
+<button type="button" data-case="unknown" aria-pressed="false" data-result="Результат: неверные данные, остановка на поиске">Неизвестный email</button>
+<button type="button" data-case="empty" aria-pressed="false" data-result="Результат: ошибка ввода, остановка на проверке">Пустой email</button>
+</div>
+<p class="hidden" id="route-result" aria-live="polite"></p>
+<svg class="wide" viewBox="0 0 1120 280" aria-hidden="true">
+<path class="line" d="M14 92H1106"/>
+<path class="branch" d="M450.8 92V212Q450.8 236 426.8 236H358M669.2 92V212Q669.2 236 693.2 236H948M887.6 92V212Q887.6 236 911.6 236H948"/>
+<path class="live" pathLength="1" d="M14 92H1106"/>
+<g class="nodes">
+<circle data-on="ok wrong unknown empty" cx="14" cy="92" r="8.5"/><circle data-on="ok wrong unknown empty" cx="232.4" cy="92" r="8.5"/><circle data-on="ok wrong unknown empty" cx="450.8" cy="92" r="8.5"/><circle data-on="ok wrong unknown" cx="669.2" cy="92" r="8.5"/><circle data-on="ok wrong" cx="887.6" cy="92" r="8.5"/><circle data-end="ok" cx="1106" cy="92" r="8.5"/>
+<circle class="side" data-end="empty" cx="358" cy="236" r="7.5"/><circle class="side" data-end="wrong unknown" cx="948" cy="236" r="8.5"/>
+</g>
+<g class="name"><text x="0" y="24">Запрос</text><text x="232.4" y="24" text-anchor="middle">Нормализация</text><text x="450.8" y="24" text-anchor="middle">Проверка</text><text x="669.2" y="24" text-anchor="middle">Поиск</text><text x="887.6" y="24" text-anchor="middle">Сравнение хеша</text><text x="1120" y="24" text-anchor="end">Токен</text><text class="side-name" x="970" y="242">Неверные данные</text></g>
+<g class="note"><text x="0" y="48">email и пароль</text><text x="232.4" y="48" text-anchor="middle">пробелы, регистр</text><text x="450.8" y="48" text-anchor="middle">до обращения к базе</text><text x="669.2" y="48" text-anchor="middle">ваша база</text><text x="887.6" y="48" text-anchor="middle">bcrypt</text><text x="1120" y="48" text-anchor="end">JWT на 24 часа</text><text x="358" y="270" text-anchor="middle">Четыре отдельные ошибки ввода</text><text x="683" y="164">нет такого</text><text x="902" y="164">неверный пароль</text></g>
+</svg>
+<ol class="tall">
+<li data-on="ok wrong unknown empty"><b>Запрос</b><span>email и пароль</span></li>
+<li data-on="ok wrong unknown empty"><b>Нормализация</b><span>пробелы, регистр</span></li>
+<li data-on="ok wrong unknown empty" data-end="empty"><b>Проверка</b><span>до обращения к базе</span><i>Здесь остановит одна из четырёх ошибок ввода</i></li>
+<li data-on="ok wrong unknown" data-end="unknown"><b>Поиск пользователя</b><span>ваша база</span><i>Нет такого: неверные данные</i></li>
+<li data-on="ok wrong" data-end="wrong"><b>Сравнение хеша</b><span>bcrypt</span><i>Неверный пароль: неверные данные</i></li>
+<li data-on="ok" data-end="ok"><b>Токен</b><span>JWT на 24 часа</span></li>
+</ol>
+</div>
+
+<p><a class="link" href="portfolio.html#sso-auth">Как устроена</a></p>
+</section>
+<section class="split">
+<h2>faizapp</h2>
+<div><p class="lead">Telegram-бот, который собирает фотоотчёты полевых команд, считает их и по расписанию отправляет дневные отчёты. Если воркер упал на полпути, фото подхватит другой.</p>
+<p><a class="link" href="portfolio.html#faizapp">Что готово и что дальше</a></p></div>
+</section>
+<section>
+<h2>Опыт</h2>
+<div class="rows"><div class="row"><span>С июня 2026</span><b>Visor</b><p>Junior Go-разработчик. Офлайн-сервис бизнес-системы: установщик для Windows, фоновые службы, доставка релизов.</p></div></div>
+</section>
+
+</main>
+</div>
+<footer>
+<section class="ticket" aria-labelledby="contact">
+<div class="ticket-main">
+<h2 id="contact">Контакты</h2>
+<div>
+<a class="email" id="email" href="mailto:mahmudi200102@gmail.com">mahmudi200102@gmail.com</a>
+<p class="small" id="copy-note" aria-live="polite" data-hint="Нажмите, чтобы скопировать" data-done="Скопировано"></p>
+</div>
+<p class="links">
+<a href="https://t.me/ibnmahmud08">Telegram</a>
+<a href="https://github.com/MahmudovMZ">GitHub</a>
+<a href="https://www.linkedin.com/in/muhammadjon-mahmudov-238592381">LinkedIn</a>
+<a href="https://wa.me/992901110621">WhatsApp</a>
+</p>
+</div>
+<div class="ticket-stub">
+<div class="clock" id="clock" hidden>
+<p class="small">Сейчас в Душанбе</p>
+<p class="time" id="time-here"></p>
+<div id="yours">
+<p class="small">Ваше время</p>
+<p class="time time-small" id="time-yours"></p>
+<p class="small" id="time-diff" data-behind="позади меня" data-ahead="впереди меня"></p>
+</div>
+</div>
+<a class="button" href="../assets/Muhammad-Mahmudov-CV-ru.pdf" download>Скачать резюме</a>
+</div>
+</section>
+</footer>
+</div>
+</body>
+</html>

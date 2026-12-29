@@ -1,0 +1,18 @@
+{{define "title"}}{{t "About, Muhammad Mahmudov" "Обо мне, Мухаммад Махмудов"}}{{end}}
+{{define "content"}}
+<section class="hero"><h1>{{t "About me" "Обо мне"}}</h1><p class="lead">{{t "I am a self-taught Go developer from Dushanbe. I want to know why something works before I use it, and I learn by working on real code: production at Visor, my own projects, and patches to projects like gVisor and Cadence." "Я Go-разработчик из Душанбе, учился сам. Сначала разбираюсь, почему вещь работает, потом использую. Учусь на живом коде: продакшен в Visor, свои проекты и патчи в проекты вроде gVisor и Cadence."}}</p></section>
+<section><h2>{{t "Experience" "Опыт"}}</h2>
+<div class="rows"><div class="row"><span>{{t "June 2026 to now" "С июня 2026"}}</span><b>{{t "Junior Go developer, Visor" "Junior Go-разработчик, Visor"}}</b><p>{{t "Offline service of a business system for customers, stock and point of sale. I built its Windows installer in Go, which downloads the current release during setup, and set the service up to start and recover on its own." "Офлайн-сервис бизнес-системы: клиенты, склад, касса. Написал на Go установщик для Windows, который при установке скачивает актуальный релиз, и настроил автозапуск и восстановление службы."}}</p></div></div></section>
+<section><h2>{{t "Education" "Образование"}}</h2>
+<div class="rows">
+<div class="row"><span>{{t "June 2026" "Июнь 2026"}}</span><b>{{t "Go backend course" "Курс Go Backend"}}</b><p>Humo Bank Academy</p></div>
+<div class="row"><span>{{t "In progress" "Прохожу"}}</span><b>CS50</b><p>{{t "HarvardX on edX" "HarvardX на edX"}}</p></div>
+<div class="row"><span>{{t "Until May 2028" "До мая 2028"}}</span><b>{{t "Finance and Credit, bachelor’s degree" "Финансы и кредит, бакалавриат"}}</b><p>{{t "International University of Tourism and Entrepreneurship of Tajikistan, part-time" "Международный университет туризма и предпринимательства Таджикистана, заочно"}}</p></div>
+</div></section>
+<section><h2>{{t "What I use, and where" "Чем пользуюсь и где"}}</h2>
+<div class="rows">
+<div class="row"><span>{{t "In my projects" "В проектах"}}</span><b>Go, PostgreSQL, JWT, bcrypt, Telegram Bot API</b><p>{{t "sso-auth and faizapp" "sso-auth и faizapp"}}</p></div>
+<div class="row"><span>{{t "Before a merge" "Перед мержем"}}</span><b>{{t "Tests, race detector, golangci-lint, GitHub Actions" "Тесты, race detector, golangci-lint, GitHub Actions"}}</b><p>{{t "sso-auth and faizapp" "sso-auth и faizapp"}}</p></div>
+<div class="row"><span>{{t "From courses" "С курсов"}}</span><b>Redis, gRPC, Docker</b><p>{{t "Learned in courses and practice projects" "Курсы и учебные проекты"}}</p></div>
+</div></section>
+{{end}}

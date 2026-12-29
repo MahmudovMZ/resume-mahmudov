@@ -1,420 +1,139 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammad Mahmudov — Go Backend Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Mahmudov, Go backend developer</title>
+<meta name="description" content="Go backend developer in Dushanbe. Merged patches in kumo, an open-source auth library, production Go at Visor.">
+<meta property="og:title" content="Muhammad Mahmudov, Go backend developer">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="ru" href="ru/index.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+try { var saved = localStorage.getItem('theme'); if (saved) document.documentElement.dataset.theme = saved } catch (e) {}
+</script>
+<script src="assets/main.js" defer></script>
 </head>
 <body>
-
-<!-- THEME TOGGLE -->
-<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle color theme">
-  <div class="toggle-knob" id="knob">🌙</div>
-</button>
-
+<a class="skip" href="#content">Skip to content</a>
 <div class="page">
+<nav class="menu" aria-label="Main menu">
+<ul>
+<li><a href="index.html" aria-current="page">Home</a></li>
+<li><a href="portfolio.html">Portfolio</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="cv.html">CV</a></li>
+</ul>
+</nav>
+<div class="column">
+<div class="top">
+<span class="top-name">Muhammad Mahmudov</span>
+<b>English</b><a href="ru/index.html" lang="ru">Русский</a>
+<button type="button" id="theme" data-dark="Dark theme" data-light="Light theme" hidden></button>
+</div>
+<main id="content">
 
-  <!-- ── HEADER ──────────────────────────────── -->
-  <header class="header">
-    <div>
-      <div class="eyebrow">Go Backend Developer</div>
-      <h1>Muhammad<br><span>Mahmudov</span></h1>
-      <div class="location">Dushanbe, Tajikistan · Open to relocation &amp; remote</div>
-      <button class="pdf-btn" onclick="window.print()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
-        </svg>
-        Download CV
-      </button>
-    </div>
-    <div class="salary-box">
-      <div class="salary-label"><span class="blink"></span>Available now</div>
-      <div class="salary-from">Starting from</div>
-      <div class="salary-value">$800</div>
-      <div class="salary-sub">/ month · negotiable</div>
-    </div>
-  </header>
+<section class="hero">
+<h1>Muhammad Mahmudov<br>Go backend developer</h1>
+<div class="split">
+<p class="lead">I build Go services that keep working when something fails, and send patches to open-source infrastructure projects.</p>
+<dl class="facts">
+<div><dt>Looking for</dt><dd>Junior Go role, remote or with relocation</dd></div>
+<div><dt>Based in</dt><dd>Dushanbe, Tajikistan (UTC&#43;5)</dd></div>
+<div><dt>Speaks</dt><dd>Tajik, Russian, conversational English</dd></div>
+</dl>
+</div>
+<p class="actions"><a class="button" href="assets/Muhammad-Mahmudov-CV-en.pdf" download>Download CV</a><a class="link" href="portfolio.html">See the portfolio</a></p>
+</section>
+<section>
+<h2>Open source</h2>
 
-  <!-- ── ABOUT ────────────────────────────────── -->
-  <section class="section">
-    <div class="section-label">About</div>
-    <p class="about-text"><strong>Go Backend Developer with a solid foundation in concurrent systems, REST APIs, and containerized infrastructure</strong>. 
-    Deliberately focused on Go for its performance model and explicit concurrency primitives. 
-    Strong domain intuition in modeling complex business logic, backed by a background in finance. 
-    Actively contributing to open-source and continuously <strong>expanding expertise in Computer Science and Applied Data Science</strong>. 
-    Seeking to join a collaborative engineering team to deliver scalable solutions and drive technical growth.
-    </p>
-  </section>
-
-  <!-- ── PROJECTS ──────────────────────────────── -->
-  <section class="section">
-    <div class="section-label">Projects</div>
-    <div class="projects-grid">
-
-      <div class="card has-arrow" id="c1">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Nexus</div>
-            <div class="card-sub">Real-time WebSocket broadcast server</div>
-          </div>
-          <a class="card-btn" href="https://github.com/MahmudovMZ/Nexus" target="_blank" onclick="event.stopPropagation()">↗ GitHub</a>
-        </div>
-        <div class="card-details">
-          <p class="card-desc">Concurrent chat server supporting public rooms and private messaging, built on Go's native concurrency primitives without third-party libraries.</p>
-          <ul class="card-bullets">
-            <li>Goroutines &amp; channels — zero shared-memory locking</li>
-            <li>Public chat rooms and direct private messaging by address</li>
-            <li>Clean architecture: cmd / internal / pkg</li>
-          </ul>
-          <div class="tech-tags">
-            <span class="tag">Go</span>
-            <span class="tag">WebSocket</span>
-            <span class="tag">Goroutines</span>
-            <span class="tag">Channels</span>
-          </div>
-        </div>
-        <div class="expand-arrow" onclick="toggleCard('c1')">▼</div>
-      </div>
-
-      <div class="card has-arrow" id="c2">
-        <div class="card-header">
-          <div>
-            <div class="card-title">URL Inspector</div>
-            <div class="card-sub">SSRF-safe URL inspection service</div>
-          </div>
-          <a class="card-btn" href="https://github.com/MahmudovMZ/url-inspector" target="_blank" onclick="event.stopPropagation()">↗ GitHub</a>
-        </div>
-        <div class="card-details">
-          <p class="card-desc">Security-focused service processing user-supplied URLs, with Docker container isolation as a core architectural decision.</p>
-          <ul class="card-bullets">
-            <li>Protection against Server-Side Request Forgery at the service layer</li>
-            <li>Docker-based container isolation for safe execution</li>
-            <li>Request validation and filtering pipeline</li>
-          </ul>
-          <div class="tech-tags">
-            <span class="tag">Go</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Security</span>
-          </div>
-        </div>
-        <div class="expand-arrow" onclick="toggleCard('c2')">▼</div>
-      </div>
-
-      <div class="card has-arrow" id="c3">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Actium</div>
-            <div class="card-sub">Task management REST API</div>
-          </div>
-          <a class="card-btn" href="https://github.com/MahmudovMZ/Actium" target="_blank" onclick="event.stopPropagation()">↗ GitHub</a>
-        </div>
-        <div class="card-details">
-          <p class="card-desc">Task management web application with full CRUD operations built without third-party HTTP frameworks.</p>
-          <ul class="card-bullets">
-            <li>Full CRUD via idiomatic REST endpoints</li>
-            <li>Layered architecture (cmd / internal)</li>
-            <li>Pure net/http — no framework dependency</li>
-          </ul>
-          <div class="tech-tags">
-            <span class="tag">Go</span>
-            <span class="tag">REST API</span>
-            <span class="tag">net/http</span>
-          </div>
-        </div>
-        <div class="expand-arrow" onclick="toggleCard('c3')">▼</div>
-      </div>
-
-      <div class="card has-arrow" id="c4">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Port Scanner</div>
-            <div class="card-sub">Multithreaded TCP port scanner</div>
-          </div>
-          <a class="card-btn" href="https://github.com/MahmudovMZ/go-scanner" target="_blank" onclick="event.stopPropagation()">↗ GitHub</a>
-        </div>
-        <div class="card-details">
-          <p class="card-desc">High-performance port scanner leveraging Go's concurrency model for parallel TCP connection attempts.</p>
-          <ul class="card-bullets">
-            <li>Parallel scanning using goroutines + WaitGroup</li>
-            <li>Low-level TCP connection handling</li>
-            <li>Configurable port ranges and timeouts</li>
-          </ul>
-          <div class="tech-tags">
-            <span class="tag">Go</span>
-            <span class="tag">Concurrency</span>
-            <span class="tag">TCP/IP</span>
-          </div>
-        </div>
-        <div class="expand-arrow" onclick="toggleCard('c4')">▼</div>
-      </div>
-
-      <div class="card has-arrow proj-wide" id="c5">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Sphynx</div>
-            <div class="card-sub">Word-guessing game · Telegram bot + CLI</div>
-          </div>
-          <a class="card-btn" href="https://github.com/MahmudovMZ/Sphynx" target="_blank" onclick="event.stopPropagation()">↗ GitHub</a>
-        </div>
-        <div class="card-details">
-          <p class="card-desc">Interactive word-guessing game with two independent interfaces sharing the same core game logic.</p>
-          <ul class="card-bullets">
-            <li>Telegram Bot API integration with stateful session management</li>
-            <li>Dual interface: interactive CLI and Telegram bot</li>
-            <li>Separation of concerns: cmd / internal / pkg</li>
-          </ul>
-          <div class="tech-tags">
-            <span class="tag">Go</span>
-            <span class="tag">Telegram Bot API</span>
-            <span class="tag">net/http</span>
-            <span class="tag">CLI</span>
-          </div>
-        </div>
-        <div class="expand-arrow" onclick="toggleCard('c5')">▼</div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── OPEN SOURCE ───────────────────────────── -->
-  <section class="section">
-    <div class="section-label">Open Source</div>
-    <div class="card has-arrow" id="oss1">
-      <div class="card-header">
-        <div>
-          <div class="card-title">sivchari / kumo</div>
-          <div class="card-sub">AWS SQS-compatible Go library</div>
-        </div>
-        <div style="display:flex;gap:8px;align-items:flex-start">
-          <span class="oss-badge">Contributor</span>
-          <a class="card-btn" href="https://github.com/sivchari/kumo" target="_blank" onclick="event.stopPropagation()">↗ GitHub</a>
-        </div>
-      </div>
-      <div class="card-details">
-        <p class="card-desc">Go library providing AWS SQS-compatible operations. Expanded API coverage from 11 to 15 implemented operations.</p>
-        <ul class="card-bullets">
-          <li>Implemented <code style="font-family:'Share Tech Mono',monospace;color:var(--avocado)">ChangeMessageVisibility</code> and <code style="font-family:'Share Tech Mono',monospace;color:var(--avocado)">ChangeMessageVisibilityBatch</code></li>
-          <li>Added <code style="font-family:'Share Tech Mono',monospace;color:var(--avocado)">AddPermission</code> and <code style="font-family:'Share Tech Mono',monospace;color:var(--avocado)">RemovePermission</code> for queue access management</li>
-        </ul>
-        <div class="tech-tags">
-          <span class="tag">Go</span>
-          <span class="tag">AWS SQS</span>
-          <span class="tag">Open Source</span>
-        </div>
-      </div>
-      <div class="expand-arrow" onclick="toggleCard('oss1')">▼</div>
-    </div>
-  </section>
-
-  <!-- ── SKILLS ────────────────────────────────── -->
-  <section class="section">
-    <div class="section-label">Skills</div>
-    <div class="skills-stack">
-
-      <div class="skill-group-glass">
-        <div class="skill-group-title">Core Stack</div>
-        <div class="carousel-outer">
-          <div class="carousel-track" id="track-core"></div>
-        </div>
-      </div>
-
-      <div class="skill-group-glass">
-        <div class="skill-group-title">Infrastructure</div>
-        <div class="carousel-outer">
-          <div class="carousel-track speed-fast" id="track-infra"></div>
-        </div>
-      </div>
-
-      <div class="skill-group-glass">
-        <div class="skill-group-title">Architecture &amp; Tools</div>
-        <div class="carousel-outer">
-          <div class="carousel-track" id="track-arch"></div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── EDUCATION ─────────────────────────────── -->
-  <section class="section">
-    <div class="section-label">Education</div>
-    <div class="edu-grid">
-
-      <div class="card has-arrow" id="edu1">
-        <div class="card-header">
-          <div>
-            <div class="card-title">BS Computer Science</div>
-            <div class="card-sub">University of the People · Remote · WSCUC Accredited</div>
-          </div>
-          <div style="display:flex;gap:8px;align-items:flex-start">
-            <span class="status-badge">Current Student</span>
-            <a class="card-btn" href="https://www.uopeople.edu/programs/cs/" target="_blank" onclick="event.stopPropagation()">↗ Visit</a>
-          </div>
-        </div>
-        <div class="card-details">
-          <p class="card-desc">Bachelor of Science · Remote · Jun 18, 2026 – Jun 2030 (est.). 40 courses / 120 credits. 100% online, tuition-free American university.</p>
-          <ul class="card-bullets">
-            <li>Programming Fundamentals, Data Structures, Algorithms</li>
-            <li>Operating Systems, Databases, AI / ML foundations</li>
-            <li>Software Engineering, Computer Networks, Ethics in Computing</li>
-          </ul>
-          <div class="tech-tags">
-            <span class="tag">Python</span><span class="tag">Java</span>
-            <span class="tag">Algorithms</span><span class="tag">Data Structures</span>
-            <span class="tag">OS</span><span class="tag">AI / ML</span>
-          </div>
-        </div>
-        <div class="expand-arrow" onclick="toggleCard('edu1')">▼</div>
-      </div>
-
-      <div class="card has-arrow" id="edu2">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Applied Data Science Lab</div>
-            <div class="card-sub">WorldQuant University · Free · DEAC Accredited</div>
-          </div>
-          <div style="display:flex;gap:8px;align-items:flex-start">
-            <span class="status-badge">In Progress</span>
-            <a class="card-btn" href="https://www.wqu.edu/adsl" target="_blank" onclick="event.stopPropagation()">↗ Visit</a>
-          </div>
-        </div>
-        <div class="card-details">
-          <p class="card-desc">Professional Credential · 16 weeks · 8 hands-on projects on real-world datasets. 100% free, self-paced online program.</p>
-          <ul class="card-bullets">
-            <li>Data acquisition via SQL, MongoDB, and REST APIs</li>
-            <li>Building predictive models for regression and classification</li>
-            <li>Interactive data visualisation and stakeholder reporting</li>
-          </ul>
-          <div class="tech-tags">
-            <span class="tag">Python</span><span class="tag">Machine Learning</span>
-            <span class="tag">SQL</span><span class="tag">MongoDB</span>
-            <span class="tag">Data Visualisation</span>
-          </div>
-        </div>
-        <div class="expand-arrow" onclick="toggleCard('edu2')">▼</div>
-      </div>
-
-      <div class="card has-arrow" id="edu3">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Golang Backend Developer</div>
-            <div class="card-sub">Technohub Dushanbe</div>
-          </div>
-          <a class="card-btn" href="https://technohub.tj" target="_blank" onclick="event.stopPropagation()">↗ Visit</a>
-        </div>
-        <div class="card-details">
-          <p class="card-desc">Professional Course · 2026 · Completed. Backend development covering Go fundamentals through production-ready patterns.</p>
-          <div class="tech-tags">
-            <span class="tag">Go</span><span class="tag">REST API</span>
-            <span class="tag">PostgreSQL</span><span class="tag">Docker</span>
-            <span class="tag">Microservices</span><span class="tag">Linux</span>
-          </div>
-        </div>
-        <div class="expand-arrow" onclick="toggleCard('edu3')">▼</div>
-      </div>
-
-      <div class="card has-arrow" id="edu4">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Backend Development</div>
-            <div class="card-sub">Humo Bank Academy</div>
-          </div>
-          <a class="card-btn" href="https://humo.tj" target="_blank" onclick="event.stopPropagation()">↗ Visit</a>
-        </div>
-        <div class="card-details">
-          <p class="card-desc">Professional Course · 2026 · Completed. Software engineering with focus on backend architecture and system design.</p>
-          <div class="tech-tags">
-            <span class="tag">Go</span><span class="tag">gRPC</span>
-            <span class="tag">Redis</span><span class="tag">CI/CD</span>
-            <span class="tag">System Design</span><span class="tag">Unit Testing</span>
-          </div>
-        </div>
-        <div class="expand-arrow" onclick="toggleCard('edu4')">▼</div>
-      </div>
-
-      <div class="card has-arrow" id="edu5">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Finance &amp; Credit</div>
-            <div class="card-sub">Int'l University of Tourism &amp; Entrepreneurship of Tajikistan</div>
-          </div>
-          <a class="card-btn" href="https://iutet.tj" target="_blank" onclick="event.stopPropagation()">↗ Visit</a>
-        </div>
-        <div class="card-details">
-          <p class="card-desc">Bachelor's Degree · 2021 – 2026 · Completed. Finance &amp; Credit (Economist). Strong domain intuition for financial business logic.</p>
-          <div class="tech-tags">
-            <span class="tag">Financial Analysis</span><span class="tag">Accounting</span>
-            <span class="tag">Banking Systems</span><span class="tag">Economic Modelling</span>
-          </div>
-        </div>
-        <div class="expand-arrow" onclick="toggleCard('edu5')">▼</div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── ADDITIONAL ─────────────────────────────── -->
-  <section class="section">
-    <div class="section-label">Additional</div>
-    <div class="info-row">
-      <div class="info-pill"><strong>Russian</strong> — Native</div>
-      <div class="info-pill"><strong>Tajik</strong> — Native</div>
-      <div class="info-pill"><strong>English</strong> — Technical</div>
-      <div class="info-pill"><strong>Citizenship:</strong> Tajikistan</div>
-      <div class="info-pill"><strong>Work permit:</strong> Russia, CIS</div>
-      <div class="info-pill"><strong>Format:</strong> Office / Remote / Hybrid</div>
-      <div class="info-pill"><strong>Relocation:</strong> Open</div>
-      <div class="info-pill"><strong>Driving:</strong> B, C, E, CE</div>
-    </div>
-  </section>
-
-  <!-- ── CONTACT ───────────────────────────────── -->
-  <div class="contact-section">
-    <div class="section-label">Contact</div>
-    <div class="contact-grid">
-
-      <div>
-        <div class="icon-row">
-          <!-- GitHub -->
-          <a class="icon-link" href="https://github.com/MahmudovMZ" target="_blank" title="GitHub">
-            <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          </a>
-          <!-- LinkedIn -->
-          <a class="icon-link" href="https://www.linkedin.com/in/muhammadjon-mahmudov-238592381" target="_blank" title="LinkedIn">
-            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <!-- Telegram -->
-          <a class="icon-link" href="https://t.me/ibnmahmud08" target="_blank" title="Telegram">
-            <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          </a>
-          <!-- WhatsApp -->
-          <a class="icon-link" href="https://wa.me/992901110621" target="_blank" title="WhatsApp">
-            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-          </a>
-        </div>
-        <div class="icon-label">Open to opportunities worldwide · Response within 24h</div>
-      </div>
-
-      <form class="contact-form" onsubmit="handleSubmit(event)">
-        <input type="email" name="email" placeholder="your@email.com" required>
-        <textarea name="message" placeholder="Your message..." required></textarea>
-        <button type="submit" class="send-btn">Send Message</button>
-        <div class="form-ok" id="form-ok">✓ Message sent successfully</div>
-      </form>
-
-    </div>
-  </div>
-
-  <!-- ── FOOTER ────────────────────────────────── -->
-  <footer class="footer">
-    <div class="footer-note">github.com/MahmudovMZ · Updated June 2026</div>
-    <div class="footer-note">Muhammad Mahmudov © 2026</div>
-  </footer>
-
+<div class="rows prs">
+<div class="row"><span class="status merged">Merged</span><b>kumo</b><p><a href="https://github.com/sivchari/kumo/pull/1268">Secret replication for Secrets Manager</a> in an AWS emulator written in Go.</p></div>
+<div class="row"><span class="status merged">Merged</span><b>kumo</b><p><a href="https://github.com/sivchari/kumo/pull/1269">Tag length in characters, not bytes</a>. Non-Latin tags were rejected too early.</p></div>
+<div class="row" data-pr="cadence-workflow/cadence/pulls/8974"><span class="status" data-merged="Merged">In review</span><b>Cadence</b><p><a href="https://github.com/cadence-workflow/cadence/pull/8974">Fuzz tests for the config store mappers</a>. They catch a field lost in conversion.</p></div>
+<div class="row" data-pr="gvisor/gvisor/pulls/18101"><span class="status" data-merged="Merged">In review</span><b>gVisor</b><p><a href="https://github.com/gvisor/gvisor/pull/18101">Test for the NIC ID that TCP bind records</a>, for IPv4 and IPv6.</p></div>
+<div class="row" data-pr="micromdm/nanomdm/pulls/306"><span class="status" data-merged="Merged">In review</span><b>NanoMDM</b><p><a href="https://github.com/micromdm/nanomdm/pull/306">PostgreSQL storage tests in CI</a>, and a fix for a test that failed on its second run.</p></div>
 </div>
 
-<script src="js/main.js"></script>
+</section>
+<section>
+<div class="split end"><h2>sso-auth</h2><p>My open-source Go library for registration and login. Pick a request and watch where it goes.</p></div>
+
+<div class="route" id="login-route" data-case="ok">
+<div class="chips" role="group" aria-label="Send a login with">
+<span>Send a login with</span>
+<button type="button" data-case="ok" aria-pressed="true" data-result="Result: a signed JWT, valid for 24 hours">Correct password</button>
+<button type="button" data-case="wrong" aria-pressed="false" data-result="Result: invalid credentials, stopped at compare hash">Wrong password</button>
+<button type="button" data-case="unknown" aria-pressed="false" data-result="Result: invalid credentials, stopped at find user">Unknown email</button>
+<button type="button" data-case="empty" aria-pressed="false" data-result="Result: input error, stopped at validate">Empty email</button>
+</div>
+<p class="hidden" id="route-result" aria-live="polite"></p>
+<svg class="wide" viewBox="0 0 1120 280" aria-hidden="true">
+<path class="line" d="M14 92H1106"/>
+<path class="branch" d="M450.8 92V212Q450.8 236 426.8 236H358M669.2 92V212Q669.2 236 693.2 236H948M887.6 92V212Q887.6 236 911.6 236H948"/>
+<path class="live" pathLength="1" d="M14 92H1106"/>
+<g class="nodes">
+<circle data-on="ok wrong unknown empty" cx="14" cy="92" r="8.5"/><circle data-on="ok wrong unknown empty" cx="232.4" cy="92" r="8.5"/><circle data-on="ok wrong unknown empty" cx="450.8" cy="92" r="8.5"/><circle data-on="ok wrong unknown" cx="669.2" cy="92" r="8.5"/><circle data-on="ok wrong" cx="887.6" cy="92" r="8.5"/><circle data-end="ok" cx="1106" cy="92" r="8.5"/>
+<circle class="side" data-end="empty" cx="358" cy="236" r="7.5"/><circle class="side" data-end="wrong unknown" cx="948" cy="236" r="8.5"/>
+</g>
+<g class="name"><text x="0" y="24">Request</text><text x="232.4" y="24" text-anchor="middle">Normalise</text><text x="450.8" y="24" text-anchor="middle">Validate</text><text x="669.2" y="24" text-anchor="middle">Find user</text><text x="887.6" y="24" text-anchor="middle">Compare hash</text><text x="1120" y="24" text-anchor="end">Sign token</text><text class="side-name" x="970" y="242">Invalid credentials</text></g>
+<g class="note"><text x="0" y="48">email and password</text><text x="232.4" y="48" text-anchor="middle">trim, lower-case</text><text x="450.8" y="48" text-anchor="middle">before any storage call</text><text x="669.2" y="48" text-anchor="middle">your database</text><text x="887.6" y="48" text-anchor="middle">bcrypt</text><text x="1120" y="48" text-anchor="end">JWT, valid 24 hours</text><text x="358" y="270" text-anchor="middle">Four separate input errors</text><text x="683" y="164">no such user</text><text x="902" y="164">wrong password</text></g>
+</svg>
+<ol class="tall">
+<li data-on="ok wrong unknown empty"><b>Request</b><span>email and password</span></li>
+<li data-on="ok wrong unknown empty"><b>Normalise</b><span>trim, lower-case</span></li>
+<li data-on="ok wrong unknown empty" data-end="empty"><b>Validate</b><span>before any storage call</span><i>Stops here with one of four input errors</i></li>
+<li data-on="ok wrong unknown" data-end="unknown"><b>Find user</b><span>your database</span><i>No such user: invalid credentials</i></li>
+<li data-on="ok wrong" data-end="wrong"><b>Compare hash</b><span>bcrypt</span><i>Wrong password: invalid credentials</i></li>
+<li data-on="ok" data-end="ok"><b>Sign token</b><span>JWT, valid 24 hours</span></li>
+</ol>
+</div>
+
+<p><a class="link" href="portfolio.html#sso-auth">How it is built</a></p>
+</section>
+<section class="split">
+<h2>faizapp</h2>
+<div><p class="lead">A Telegram bot that collects photo reports from field teams, counts them and sends daily reports on schedule. If a worker stops halfway, the photo is picked up by another one.</p>
+<p><a class="link" href="portfolio.html#faizapp">What works and what is next</a></p></div>
+</section>
+<section>
+<h2>Experience</h2>
+<div class="rows"><div class="row"><span>Since June 2026</span><b>Visor</b><p>Junior Go developer. Offline service of a business system: Windows installer, background services, release delivery.</p></div></div>
+</section>
+
+</main>
+</div>
+<footer>
+<section class="ticket" aria-labelledby="contact">
+<div class="ticket-main">
+<h2 id="contact">Contact</h2>
+<div>
+<a class="email" id="email" href="mailto:mahmudi200102@gmail.com">mahmudi200102@gmail.com</a>
+<p class="small" id="copy-note" aria-live="polite" data-hint="Click to copy" data-done="Copied"></p>
+</div>
+<p class="links">
+<a href="https://t.me/ibnmahmud08">Telegram</a>
+<a href="https://github.com/MahmudovMZ">GitHub</a>
+<a href="https://www.linkedin.com/in/muhammadjon-mahmudov-238592381">LinkedIn</a>
+<a href="https://wa.me/992901110621">WhatsApp</a>
+</p>
+</div>
+<div class="ticket-stub">
+<div class="clock" id="clock" hidden>
+<p class="small">In Dushanbe now</p>
+<p class="time" id="time-here"></p>
+<div id="yours">
+<p class="small">Your time</p>
+<p class="time time-small" id="time-yours"></p>
+<p class="small" id="time-diff" data-behind="behind me" data-ahead="ahead of me"></p>
+</div>
+</div>
+<a class="button" href="assets/Muhammad-Mahmudov-CV-en.pdf" download>Download CV</a>
+</div>
+</section>
+</footer>
+</div>
 </body>
 </html>
