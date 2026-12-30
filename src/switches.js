@@ -12,26 +12,31 @@ import { $, $$, still } from './util.js'
     let chosen
     try { chosen = localStorage.theme } catch {}
     if (chosen || e.matches === (root.dataset.theme === 'night')) return
-    if (e.matches) root.dataset.theme = 'night'
-    else delete root.dataset.theme
-    sync()
-    dispatchEvent(new Event('theme'))
+    paint(night = e.matches)
   })
-  const turn = () => {
-    if (root.dataset.theme === 'night') delete root.dataset.theme
-    else root.dataset.theme = 'night'
-    try { localStorage.theme = root.dataset.theme || 'day' } catch {}
+  let night = root.dataset.theme === 'night', last
+  const paint = (dark) => {
+    if (dark) root.dataset.theme = 'night'
+    else delete root.dataset.theme
     sync()
     dispatchEvent(new Event('theme'))
   }
   theme.onclick = async () => {
-    if (still || !document.startViewTransition) return turn()
+    const back = night, dark = night = !night
+    try { localStorage.theme = dark ? 'night' : 'day' } catch {}
+    if (still || !document.startViewTransition) return paint(dark)
     // Night spreads from the sun, day calls it back to the same point.
-    const back = root.dataset.theme === 'night', sun = $('.s', theme).getBoundingClientRect(), b = theme.getBoundingClientRect()
+    const sun = $('.s', theme).getBoundingClientRect(), b = theme.getBoundingClientRect()
     root.classList.add('turning')
     root.classList.toggle('back', back)
-    const v = document.startViewTransition(turn)
-    v.finished.finally(() => root.classList.remove('turning', 'back'))
+    let wave
+    const v = last = document.startViewTransition(() => paint(dark))
+    // A finished wave keeps its last frame and would hide the page in the next change, so it is removed.
+    // After a quick second click the classes already belong to the newer change.
+    v.finished.finally(() => {
+      wave?.cancel()
+      if (v === last) root.classList.remove('turning', 'back')
+    })
     try { await v.ready } catch { return }
     // On phones the transition is drawn from the top of the screen, under the address bar, and the page starts lower.
     // So the place of the switch is taken from the transition itself.
@@ -40,8 +45,8 @@ import { $, $$, still } from './util.js'
     const x = at.e + sun.left - b.left + sun.width / 2, y = at.f + sun.top - b.top + sun.height / 2
     const w = parseFloat(all.width) || innerWidth, h = parseFloat(all.height) || innerHeight
     const r = Math.hypot(Math.max(x, w - x), Math.max(y, h - y))
-    const wave = [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`]
-    root.animate({ clipPath: back ? wave.reverse() : wave }, { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both', pseudoElement: `::view-transition-${back ? 'old' : 'new'}(root)` })
+    const path = [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`]
+    wave = root.animate({ clipPath: back ? path.reverse() : path }, { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both', pseudoElement: `::view-transition-${back ? 'old' : 'new'}(root)` })
   }
   sync()
   // The other language opens at the same place of the page.
