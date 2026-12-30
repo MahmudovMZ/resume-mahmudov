@@ -1,0 +1,59 @@
+import { $, $$, still } from './util.js'
+
+// ---------- day and night, Russian and English: a ball on a short line
+{
+  const root = document.documentElement, theme = $('.theme'), lang = $('.lang'), bar = $('meta[name=theme-color]')
+  const sync = () => {
+    theme.setAttribute('aria-checked', root.dataset.theme === 'night')
+    bar.content = getComputedStyle(root).getPropertyValue('--bg').trim()
+  }
+  // Until the visitor chooses, the page follows the device.
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let chosen
+    try { chosen = localStorage.theme } catch {}
+    if (chosen || e.matches === (root.dataset.theme === 'night')) return
+    if (e.matches) root.dataset.theme = 'night'
+    else delete root.dataset.theme
+    sync()
+    dispatchEvent(new Event('theme'))
+  })
+  const turn = () => {
+    if (root.dataset.theme === 'night') delete root.dataset.theme
+    else root.dataset.theme = 'night'
+    try { localStorage.theme = root.dataset.theme || 'day' } catch {}
+    sync()
+    dispatchEvent(new Event('theme'))
+  }
+  theme.onclick = async () => {
+    if (still || !document.startViewTransition) return turn()
+    const b = theme.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    // Night spreads from the switch, day calls it back in.
+    const back = root.dataset.theme === 'night'
+    root.classList.add('turning')
+    root.classList.toggle('back', back)
+    const wave = [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`]
+    const v = document.startViewTransition(turn)
+    v.finished.finally(() => root.classList.remove('turning', 'back'))
+    await v.ready.then(() => root.animate({ clipPath: back ? wave.reverse() : wave }, { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both', pseudoElement: `::view-transition-${back ? 'old' : 'new'}(root)` }), () => {})
+  }
+  sync()
+  // The other language opens at the same place of the page.
+  const marks = () => [...$$('.open,.more,.arrive,.me,.tech,.contacts')]
+  lang.onclick = (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return
+    e.preventDefault()
+    const m = marks(), i = Math.max(0, m.findLastIndex((s) => s.getBoundingClientRect().top <= innerHeight * 0.3)), b = m[i].getBoundingClientRect()
+    try { sessionStorage.place = JSON.stringify([i, -b.top / b.height]) } catch {}
+    try { localStorage.lang = lang.hreflang } catch {}
+    lang.classList.add('go')
+    setTimeout(() => { location.href = lang.href }, still ? 0 : 320)
+  }
+  addEventListener('ready', () => {
+    try {
+      const [i, q] = JSON.parse(sessionStorage.place), b = marks()[i].getBoundingClientRect()
+      delete sessionStorage.place
+      scrollTo({ top: b.top + scrollY + q * b.height, behavior: 'instant' })
+    } catch {}
+  }, { once: true })
+}

@@ -1,0 +1,21 @@
+/* The résumé page. Printed to PDF it fits one A4 sheet. */
+@font-face{font-family:Geologica;src:url(fonts/geologica-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Geologica;src:url(fonts/geologica-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0400-045F,U+2116}
+:root{--bg:#007a4d;--on:#f3ffe6;--accent:#c9ff47;--sheet:#fff;--ink:#003322}
+[data-theme=night]{--bg:#00130c;--sheet:#00261a;--ink:#e6f5d6;--on:#e6f5d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Geologica,sans-serif}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 28px;max-width:920px;margin:0 auto;padding:20px 24px;color:var(--on)}
+.bar a{padding:10px 0}.bar a:last-child{margin-left:auto}
+.sheet{max-width:920px;margin:0 auto 48px;padding:56px 64px;background:var(--sheet)}
+.sheet header{display:flex;justify-content:space-between;gap:32px}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:44px;font-weight:600;letter-spacing:-.045em;line-height:1.05}
+header div p{margin-top:8px;font-size:20px}header>p{flex:none}
+h2{margin:32px 0 12px;font-size:23px;font-weight:600;letter-spacing:-.035em;line-height:1.2}
+dl>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;margin-bottom:10px}dt{font-weight:600}
+@media(max-width:700px){.sheet{margin-bottom:0;padding:32px 16px}.bar{padding:12px 16px}.sheet header{display:block}header>p{margin-top:16px}h1{font-size:36px}dl>div{grid-template-columns:minmax(0,1fr);gap:2px;margin-bottom:16px}}
+@page{size:A4;margin:14mm 16mm}
+@media print{:root,[data-theme=night]{--bg:#fff;--sheet:#fff;--ink:#003322}.bar{display:none}body{font-size:10pt;line-height:1.45}.sheet{max-width:none;margin:0;padding:0}h1{font-size:27pt}header div p{font-size:13pt}h2{margin:15pt 0 6pt;font-size:14pt;color:#007a4d}dl>div{grid-template-columns:105pt minmax(0,1fr);gap:12pt;margin-bottom:5pt}}

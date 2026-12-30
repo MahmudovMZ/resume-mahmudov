@@ -13,11 +13,11 @@ import (
 )
 
 type page struct {
-	Name string // file name without extension, also used by the menu
-	Lang string
-	Root string // path from the page to the site root
-	Base string // layout template
-	Alt  string // the same page in the other language
+	Name   string // file name without extension
+	Lang   string
+	Root   string // path from the page to the site root
+	Alt    string // the same page in the other language
+	Target string // section of the home page an old address leads to
 }
 
 func main() {
@@ -31,17 +31,19 @@ func build() error {
 		return err
 	}
 	for _, lang := range []string{"en", "ru"} {
-		for _, name := range []string{"index", "portfolio", "opensource", "about", "cv"} {
-			p := page{Name: name, Lang: lang, Alt: "ru/" + name + ".html", Base: "layout.html"}
-			if name == "index" {
-				p.Base = "base.html"
-			}
+		for _, p := range []page{
+			{Name: "index"},
+			{Name: "cv"},
+			{Name: "portfolio", Target: "sso-auth"},
+			{Name: "about", Target: "me"},
+		} {
 			dir := "."
+			p.Lang, p.Alt = lang, "ru/"+p.Name+".html"
 			if lang == "ru" {
-				dir, p.Root, p.Alt = "ru", "../", "../"+name+".html"
+				dir, p.Root, p.Alt = "ru", "../", "../"+p.Name+".html"
 			}
 			if err := render(dir, p); err != nil {
-				return fmt.Errorf("render %s/%s: %w", lang, name, err)
+				return fmt.Errorf("render %s/%s: %w", lang, p.Name, err)
 			}
 		}
 	}
@@ -57,7 +59,8 @@ func bundle() error {
 		MinifyWhitespace:  true,
 		MinifyIdentifiers: true,
 		MinifySyntax:      true,
-		Target:            api.ES2020,
+		Target:            api.ES2022,
+		Loader:            map[string]api.Loader{".svg": api.LoaderText},
 		Write:             true,
 	})
 	if len(res.Errors) > 0 {
@@ -76,8 +79,11 @@ func render(dir string, p page) (err error) {
 			return en
 		},
 	}
-	tmpl, err := template.New(p.Base).Funcs(funcs).
-		ParseFiles("templates/"+p.Base, "templates/parts.html", "templates/icons.html", "templates/"+p.Name+".html")
+	files := []string{"templates/base.html", "templates/art.html", "templates/" + p.Name + ".html"}
+	if p.Target != "" {
+		files = []string{"templates/moved.html"}
+	}
+	tmpl, err := template.New(filepath.Base(files[0])).Funcs(funcs).ParseFiles(files...)
 	if err != nil {
 		return err
 	}

@@ -4,91 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Резюме, Мухаммад Махмудов</title>
-<meta name="description" content="Go backend-разработчик из Душанбе. Принятые патчи в kumo, открытая библиотека авторизации, продакшен на Go в Visor.">
-<meta property="og:title" content="Резюме, Мухаммад Махмудов">
+<meta name="description" content="Go-разработчик из Душанбе. Библиотека на Go для регистрации и входа по JWT, патчи в open source, продакшен на Go в Visor.">
+<meta name="theme-color" content="#007a4d">
+<meta property="og:title" content="Мухаммад Махмудов, Go Developer">
+<meta property="og:description" content="Библиотека на Go для регистрации и входа по JWT, патчи в open source, продакшен на Go в Visor.">
 <meta property="og:type" content="website">
 <link rel="alternate" hreflang="en" href="../cv.html">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="preload" href="../assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-try { var saved = localStorage.getItem('theme'); if (saved) document.documentElement.dataset.theme = saved } catch (e) {}
+(function (d) {
+  var saved = {}
+  try { saved = { theme: localStorage.theme, lang: localStorage.lang } } catch (e) {}
+  d.className = 'js'
+  if (saved.theme ? saved.theme === 'night' : matchMedia('(prefers-color-scheme: dark)').matches) d.dataset.theme = 'night'
+})(document.documentElement)
 </script>
-<script src="../assets/main.js" defer></script>
+<link rel="stylesheet" href="../assets/cv.css">
 </head>
 <body>
-<a class="skip" href="#content">К содержанию</a>
-<div class="page">
-<nav class="menu" aria-label="Главное меню">
-<ul>
-<li><a href="index.html">Главная</a></li>
-<li><a href="portfolio.html">Проекты</a></li>
-<li><a href="about.html">Обо мне</a></li>
-<li><a href="cv.html" aria-current="page">Резюме</a></li>
-</ul>
-</nav>
-<div class="column">
-<div class="top">
-<span class="top-name">Мухаммад Махмудов</span>
-<a href="../cv.html" lang="en">English</a><b>Русский</b>
-<button type="button" id="theme" data-dark="Тёмная тема" data-light="Светлая тема" hidden></button>
-</div>
-<main id="content">
 
-<section class="hero"><h1>Резюме</h1>
-<p class="actions"><a class="button" href="../assets/Muhammad-Mahmudov-CV-ru.pdf" download>Скачать PDF на русском</a><a class="link" lang="en" href="../assets/Muhammad-Mahmudov-CV-en.pdf" download>Download in English</a></p></section>
+<nav class="bar"><a href="index.html">На сайт</a><a href="../assets/Muhammad-Mahmudov-CV-ru.pdf" download>Скачать PDF</a><a href="../cv.html" lang="en">English</a></nav>
 <article class="sheet">
-<header><div><h2>Мухаммад Махмудов</h2><p>Go backend-разработчик</p></div>
+<header><div><h1>Мухаммад Махмудов</h1><p>Go Developer</p></div>
 <p>Душанбе, UTC&#43;5<br><a href="mailto:mahmudi200102@gmail.com">mahmudi200102@gmail.com</a><br><a href="https://t.me/ibnmahmud08">t.me/ibnmahmud08</a><br><a href="https://github.com/MahmudovMZ">github.com/MahmudovMZ</a></p></header>
-<h3>Опыт</h3>
-<dl><div><dt>Visor</dt><dd>Junior Go-разработчик, с июня 2026. Офлайн-сервис бизнес-системы. Написал на Go установщик для Windows, который при установке скачивает актуальный релиз; автозапуск и восстановление службы.</dd></div></dl>
-<h3>Открытый код</h3>
+<h2>Опыт</h2>
+<dl><div><dt>Visor</dt><dd>Go-разработчик, с июня 2026. Офлайн-сервис бизнес-системы. Написал на Go установщик для Windows, который при установке скачивает актуальный релиз; автозапуск и восстановление службы.</dd></div></dl>
+<h2>Открытый код</h2>
 <dl>
 <div><dt>kumo</dt><dd>Два принятых PR в эмулятор AWS на Go: <a href="https://github.com/sivchari/kumo/pull/1268">репликация секретов</a> и <a href="https://github.com/sivchari/kumo/pull/1269">лимиты длины тегов</a>.</dd></div>
 <div><dt>gVisor, Cadence, NanoMDM</dt><dd>PR на ревью: <a href="https://github.com/gvisor/gvisor/pull/18101">тест TCP bind</a>, <a href="https://github.com/cadence-workflow/cadence/pull/8974">фаззинг-тесты мапперов</a>, <a href="https://github.com/micromdm/nanomdm/pull/306">тесты PostgreSQL в CI</a>.</dd></div>
 </dl>
-<h3>Проекты</h3>
+<h2>Проекты</h2>
 <dl>
-<div><dt><a href="https://github.com/MahmudovMZ/sso-auth">sso-auth</a></dt><dd>Открытая библиотека на Go для регистрации и входа по JWT. Хранилище за интерфейсом из двух методов, экспортируемые ошибки, тесты с race detector, порог покрытия 70% в CI.</dd></div>
+<div><dt><a href="https://github.com/MahmudovMZ/sso-auth">sso-auth</a></dt><dd>Открытая библиотека на Go для регистрации и входа по JWT. Хранилище за интерфейсом из двух методов, экспортируемые ошибки, тесты с race detector в CI.</dd></div>
 <div><dt>faizapp</dt><dd>Telegram-бот на Go и PostgreSQL: собирает фотоотчёты и отправляет дневные сводки. Надёжная очередь на SKIP LOCKED, параллельные воркеры, ретраи, интеграционные тесты на реальной базе. Код закрыт.</dd></div>
 </dl>
-<h3>Навыки</h3>
+<h2>Навыки</h2>
 <dl><div><dt>В проектах</dt><dd>Go, PostgreSQL, JWT, тестирование, GitHub Actions, Git, Linux</dd></div><div><dt>С курсов</dt><dd>Redis, gRPC, Docker</dd></div></dl>
-<h3>Образование</h3>
+<h2>Образование</h2>
 <dl><div><dt>Humo Bank Academy</dt><dd>Курс Go Backend, июнь 2026</dd></div><div><dt>Финансы и кредит</dt><dd>Бакалавриат, заочно, выпуск в мае 2028</dd></div></dl>
-<h3>Языки</h3>
+<h2>Языки</h2>
 <p>Таджикский (родной), русский (свободно), английский (разговорный, читаю техническую документацию)</p>
 </article>
 
-</main>
-</div>
-<footer>
-<section class="ticket" aria-labelledby="contact">
-<div class="ticket-main">
-<h2 id="contact">Контакты</h2>
-<div>
-<a class="email" id="email" href="mailto:mahmudi200102@gmail.com">mahmudi200102@gmail.com</a>
-<p class="small" id="copy-note" aria-live="polite" data-hint="Нажмите, чтобы скопировать" data-done="Скопировано"></p>
-</div>
-<p class="links">
-<a href="https://t.me/ibnmahmud08">Telegram</a>
-<a href="https://github.com/MahmudovMZ">GitHub</a>
-<a href="https://www.linkedin.com/in/muhammadjon-mahmudov-238592381">LinkedIn</a>
-</p>
-</div>
-<div class="ticket-stub">
-<div class="clock" id="clock" hidden>
-<p class="small">Сейчас в Душанбе</p>
-<p class="time" id="time-here"></p>
-<div id="yours">
-<p class="small">Ваше время</p>
-<p class="time time-small" id="time-yours"></p>
-<p class="small" id="time-diff" data-behind="позади меня" data-ahead="впереди меня"></p>
-</div>
-</div>
-<a class="button" href="../assets/Muhammad-Mahmudov-CV-ru.pdf" download>Скачать резюме</a>
-</div>
-</section>
-</footer>
-</div>
 </body>
 </html>

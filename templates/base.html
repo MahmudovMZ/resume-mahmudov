@@ -3,44 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{template "title" .}}</title>
-<meta name="description" content="{{t "Junior Go developer in Dushanbe. Go library for registration and JWT login, merged open-source patches, production Go at Visor." "Junior Go-разработчик из Душанбе. Библиотека на Go для регистрации и входа по JWT, принятые патчи в open source, продакшен на Go в Visor."}}">
-<meta name="theme-color" content="#0D5445">
-<meta property="og:title" content="{{template "title" .}}">
+<title>{{if eq .Name "cv"}}{{t "Résumé, Muhammad Mahmudov" "Резюме, Мухаммад Махмудов"}}{{else}}{{t "Muhammad Mahmudov, Go Developer" "Мухаммад Махмудов, Go Developer"}}{{end}}</title>
+<meta name="description" content="{{t "Go developer in Dushanbe. A Go library for sign-up and JWT login, patches to open source, production Go at Visor." "Go-разработчик из Душанбе. Библиотека на Go для регистрации и входа по JWT, патчи в open source, продакшен на Go в Visor."}}">
+<meta name="theme-color" content="#007a4d">
+<meta property="og:title" content="{{t "Muhammad Mahmudov, Go Developer" "Мухаммад Махмудов, Go Developer"}}">
+<meta property="og:description" content="{{t "Go library for sign-up and JWT login, patches to open source, production Go at Visor." "Библиотека на Go для регистрации и входа по JWT, патчи в open source, продакшен на Go в Visor."}}">
 <meta property="og:type" content="website">
 <link rel="alternate" hreflang="{{t "ru" "en"}}" href="{{.Alt}}">
 <link rel="icon" href="{{.Root}}assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{{.Root}}assets/site.css">
-<script>document.documentElement.classList.add('js')</script>
-<script src="{{.Root}}assets/site.js" defer></script>
+<link rel="preload" href="{{.Root}}assets/fonts/geologica-{{t "latin" "cyrillic"}}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function (d) {
+  var saved = {}
+  try { saved = { theme: localStorage.theme, lang: localStorage.lang } } catch (e) {}
+{{- if and (eq .Name "index") (eq .Lang "en")}}
+  // The site root picks the language: the visitor's choice first, then the first known language of the device.
+  var list = navigator.languages || [navigator.language], ru = false
+  for (var i = 0; i < list.length; i++) {
+    var code = list[i].slice(0, 2).toLowerCase()
+    if (code === 'en') break
+    if (/ru|tg|uz|kk|ky|be/.test(code)) { ru = true; break }
+  }
+  if (saved.lang ? saved.lang === 'ru' : ru) return location.replace('ru/index.html' + location.search + location.hash)
+{{- end}}
+  d.className = 'js'
+  if (saved.theme ? saved.theme === 'night' : matchMedia('(prefers-color-scheme: dark)').matches) d.dataset.theme = 'night'
+})(document.documentElement)
+</script>
+<link rel="stylesheet" href="{{.Root}}assets/{{if eq .Name "cv"}}cv{{else}}site{{end}}.css">
 </head>
 <body>
+{{- if eq .Name "index"}}
 <a class="skip" href="#content">{{t "Skip to content" "К содержанию"}}</a>
-<a class="menu-button" id="menu-open" href="#contacts" aria-label="{{t "Menu" "Меню"}}"><span class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i></span></a>
-<main id="content">
-{{template "content" .}}
-</main>
-<footer class="contacts" id="contacts">
-<h2>{{t "Write to me" "Напишите мне"}}</h2>
-<a class="mail" href="mailto:mahmudi200102@gmail.com">mahmudi200102@gmail.com</a>
-<ul class="contact-links">
-<li><a href="https://t.me/ibnmahmud08">Telegram<span>@ibnmahmud08</span></a></li>
-<li><a href="https://github.com/MahmudovMZ">GitHub<span>MahmudovMZ</span></a></li>
-<li><a href="https://www.linkedin.com/in/muhammadjon-mahmudov-238592381">LinkedIn<span>{{t "Profile" "Профиль"}}</span></a></li>
-<li><a href="{{.Root}}assets/Muhammad-Mahmudov-CV-{{.Lang}}.pdf" download>{{t "CV" "Резюме"}}<span>PDF</span></a></li>
-</ul>
-<nav class="foot-nav" aria-label="{{t "Pages" "Страницы"}}">{{template "nav-items" .}}</nav>
-</footer>
-<dialog class="menu" id="menu" aria-label="{{t "Menu" "Меню"}}">
-<button class="menu-button" type="button" id="menu-close" aria-label="{{t "Close menu" "Закрыть меню"}}"><span class="stack" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
-<nav>{{template "nav-items" .}}</nav>
-<p class="menu-foot"><a href="https://t.me/ibnmahmud08">Telegram</a><a href="https://github.com/MahmudovMZ">GitHub</a><a href="mailto:mahmudi200102@gmail.com">Email</a><a href="{{.Alt}}" lang="{{t "ru" "en"}}">{{t "Русский" "English"}}</a></p>
-</dialog>
+{{- end}}
+{{template "body" .}}
 </body>
 </html>
-{{define "nav-items"}}<ul>
-<li><a href="index.html"{{if eq .Name "index"}} aria-current="page"{{end}}><span>{{t "Home" "Главная"}}</span></a></li>
-<li><a href="portfolio.html"{{if eq .Name "portfolio"}} aria-current="page"{{end}}><span>{{t "Portfolio" "Портфолио"}}</span></a></li>
-<li><a href="opensource.html"{{if eq .Name "opensource"}} aria-current="page"{{end}}><span>Open source</span></a></li>
-<li><a href="about.html"{{if eq .Name "about"}} aria-current="page"{{end}}><span>{{t "Experience" "Опыт"}}</span></a></li>
-</ul>{{end}}

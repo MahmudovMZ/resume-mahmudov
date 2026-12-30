@@ -1,34 +1,157 @@
-{{define "title"}}{{t "Muhammad Mahmudov, Junior Go Developer" "Мухаммад Махмудов, Junior Go Developer"}}{{end}}
-{{define "content"}}
-<section class="hero" id="scheduler">
-<p class="top"><span>Junior Go Developer, {{t "Dushanbe" "Душанбе"}}</span><a href="{{.Alt}}" lang="{{t "ru" "en"}}" hreflang="{{t "ru" "en"}}">{{t "Русский" "English"}}</a></p>
-<div class="lanes">
-<h1><span class="lane"><b>{{t "Muhammad" "Мухаммад"}}<i></i></b></span> <span class="lane"><b>{{t "Mahmudov" "Махмудов"}}<i></i></b></span></h1>
-<div class="lane"><b>&#8203;<i></i></b></div><div class="lane"><b>&#8203;<i></i></b></div><div class="lane phone"><b>&#8203;<i></i></b></div><div class="lane phone"><b>&#8203;<i></i></b></div>
-<canvas aria-hidden="true"></canvas>
-</div>
-<div class="bottom">
-<div class="spawn"><button type="button" id="spawn" hidden>{{t "Start 8 goroutines" "Запустить 8 горутин"}}</button>
-<p id="spawn-note" aria-live="polite" data-done="{{t "Lane {lane} created 8 goroutines, idle lanes took {stolen} of them." "Дорожка {lane} создала 8 горутин, свободные забрали {stolen}."}}">{{t "Four processors of the Go scheduler. One creates the work, idle ones steal it." "Так работает планировщик Go: один процессор создаёт горутины, свободные забирают их себе."}}</p></div>
-<p class="hero-links"><a href="https://t.me/ibnmahmud08">Telegram</a><a href="https://github.com/MahmudovMZ">GitHub</a><a href="{{.Root}}assets/Muhammad-Mahmudov-CV-{{.Lang}}.pdf" download>{{t "CV, PDF" "Резюме, PDF"}}</a></p>
-</div>
+{{define "body"}}
+<header class="head"><a class="who" href="#top"><b>{{t "Muhammad Mahmudov" "Мухаммад Махмудов"}}</b>{{t "Go Developer, Dushanbe" "Go Developer, Душанбе"}}</a>
+<nav class="nav" aria-label="{{t "Main menu" "Главное меню"}}"><a href="#sso-auth">{{t "Projects" "Проекты"}}</a><a href="#open-source">Open source</a><a href="#me">{{t "Experience" "Опыт"}}</a><a href="#contacts">{{t "Contact" "Контакты"}}</a></nav>
+<div class="links"><a href="https://t.me/ibnmahmud08">Telegram</a><a href="https://github.com/MahmudovMZ">GitHub</a><a href="{{.Root}}assets/Muhammad-Mahmudov-CV-{{.Lang}}.pdf">{{t "Résumé" "Резюме"}}</a></div>
+<div class="switch"><a class="lang" href="{{.Alt}}" hreflang="{{t "ru" "en"}}" lang="{{t "ru" "en"}}" aria-label="{{t "Переключить на русский" "Switch to English"}}"><span>RU</span><svg viewBox="0 0 56 28" aria-hidden="true"><path d="M14 14H42"/><circle class="s" cx="14" cy="14" r="2.5"/><circle class="s" cx="42" cy="14" r="2.5"/><circle class="b" cx="14" cy="14" r="9"/></svg><span>EN</span></a><button class="theme" role="switch" aria-checked="false" aria-label="{{t "Night theme" "Ночная тема"}}"><svg viewBox="0 0 56 28" aria-hidden="true"><mask id="bite"><rect width="56" height="28" fill="#fff"/><circle class="bite" cx="19.5" cy="9.5" r="7.2" fill="#000"/></mask><path d="M14 14H42"/><circle class="s" cx="14" cy="14" r="2.5"/><circle class="s" cx="42" cy="14" r="2.5"/><g class="b"><circle class="ray" cx="14" cy="14" r="11.4" pathLength="16"/><circle cx="14" cy="14" r="8"/></g></svg></button></div></header>
+<nav class="navbar" aria-label="{{t "Menu" "Меню"}}"><a href="#sso-auth">{{t "Projects" "Проекты"}}</a><a href="#open-source">Open source</a><a href="#me">{{t "Experience" "Опыт"}}</a><a href="#contacts">{{t "Contact" "Контакты"}}</a></nav>
+<main id="content">
+<section class="open" id="top"><div class="stick">
+<div class="intro"><h1>{{t "Backends" "Пишу бэкенд"}}<br>{{t "in Go" "на Go"}}</h1><p>{{t "I work at Visor on an offline service for businesses: CRM, stock, point of sale." "Работаю в Visor над офлайн-сервисом для бизнеса: CRM, склад, касса."}}</p></div>
+<div class="deck">
+<article class="panel sso cover"><div class="in" style="display:contents">
+<h2>sso-auth</h2><p class="short">{{t "Sign-up and JWT login in Go" "Регистрация и вход по JWT на Go"}}</p>
+<svg class="route wide" aria-hidden="true"></svg>
+<svg class="route phone" aria-hidden="true"></svg>
+<div class="ctl mini"><button data-c="ok">{{t "Right password" "Верный пароль"}}</button><button data-c="wrong">{{t "Wrong" "Неверный"}}</button></div></div>
+</article>
+<article class="panel faiz cover"><div class="in" style="display:contents">
+<h2>faizapp</h2><p class="short">{{t "A bot that counts photo reports" "Бот считает фотоотчёты"}}</p>
+<div class="ctl mini"><button class="go" data-p="add">{{t "Send a photo" "Отправить фото"}}</button><button data-p="dup">{{t "Duplicate" "Дубль"}}</button></div>{{template "flow" .}}</div>
+</article>
+<article class="panel os cover"><div class="in" style="display:contents">
+<h2>Open source</h2><p class="short">{{t "Two patches merged, three in review" "Два патча приняты, три на ревью"}}</p>
+<svg class="graph" aria-hidden="true"></svg>
+<div class="ctl mini"><button data-b="merged">{{t "Merged" "Принятые"}}</button><button data-b="open">{{t "In review" "На ревью"}}</button></div></div>
+</article>
+<div class="tabs" role="group" aria-label="{{t "Cards" "Карточки"}}"><button aria-pressed="true">sso-auth</button><button aria-pressed="false">faizapp</button><button aria-pressed="false">Open source</button></div></div>
+<article class="panel sso" id="sso-auth"><div class="in" style="display:contents">
+<h2>sso-auth</h2><p class="short">{{t "Sign-up and JWT login in Go" "Регистрация и вход по JWT на Go"}}</p><p class="desc full">{{t "A Go library that saves you from rewriting sign-up and login in every service. Send a login and see how far it gets." "Go-библиотека, чтобы не писать регистрацию и вход заново в каждом сервисе. Отправьте логин и посмотрите, докуда он дойдёт."}}</p>
+<div class="ctl full" role="group" aria-label="{{t "Send a login" "Отправить логин"}}"><button data-c="ok">{{t "Right password" "Верный пароль"}}</button><button data-c="wrong">{{t "Wrong password" "Неверный пароль"}}</button><button data-c="unknown">{{t "Unknown email" "Неизвестный email"}}</button><button data-c="empty">{{t "Empty email" "Пустой email"}}</button></div>
+<div class="full"><p class="res" aria-live="polite"></p></div>
+<div class="reply full" aria-hidden="true"><p>{{t "Library response" "Ответ библиотеки"}}</p><pre><code></code></pre></div>
+<svg class="route wide" aria-hidden="true"></svg>
+<svg class="route phone" aria-hidden="true"></svg>
+<div class="ctl mini"><button data-c="ok">{{t "Right password" "Верный пароль"}}</button><button data-c="wrong">{{t "Wrong" "Неверный"}}</button></div></div>
+</article></div>
+</section>
+<div id="flat"></div>
+<section class="more">{{template "view-sso"}}<div class="say">
+<h3>{{t "One error for two cases" "Одна ошибка на два случая"}}</h3><div><p>{{t "An unknown email and a wrong password return the same error with the same text. The error text does not tell whether the person is registered." "Неизвестный email и неверный пароль возвращают одну ошибку с одним текстом. По тексту ошибки не понять, зарегистрирован ли человек."}}</p><p class="out"><a href="https://github.com/MahmudovMZ/sso-auth">GitHub</a><a href="https://pkg.go.dev/github.com/MahmudovMZ/sso-auth">{{t "Documentation" "Документация"}}</a></p></div></div>
+<div class="wall">
+<article class="card sat dark on">{{template "art-bugs"}}<div class="txt"><h4><button aria-expanded="true">{{t "What I had to fix" "Что пришлось чинить"}}</button></h4><p>{{t "Three bugs in my own Login." "Три бага в собственном Login."}}</p></div>
+<div class="deep">
+<dl><dt>{{t "A wrong password was not recognised" "Неверный пароль не распознавался"}}</dt><dd>{{t "bcrypt reports a mismatch as an error, so the branch with the check was unreachable. The app got an internal bcrypt error instead of “invalid credentials”." "bcrypt сообщает о несовпадении ошибкой, поэтому ветка с проверкой была недостижима. Приложение получало внутреннюю ошибку bcrypt вместо «неверные данные»."}}</dd><dt>{{t "Login panicked" "Login падал с panic"}}</dt><dd>{{t "It happened when the storage returned (nil, nil). Now it is an ordinary error." "Так случалось, если хранилище возвращало (nil, nil). Теперь это обычная ошибка."}}</dd><dt>{{t "A corrupted hash passed for a wrong password" "Битый хеш выдавался за неверный пароль"}}</dt><dd>{{t "Now it is a separate error: the database is at fault, not the user." "Теперь это отдельная ошибка: виновата база, а не пользователь."}}</dd></dl><p>{{t "All fixed in version 0.4." "Всё исправлено в версии 0.4."}}</p></div>
+</article>
+<article class="card sat lime">{{template "art-plug"}}<div class="txt"><h4><button aria-expanded="false">{{t "Plug it in" "Подключить"}}</button></h4><p>{{t "One constructor, two methods and any database." "Один конструктор, два метода и любая база."}}</p></div>
+<div class="deep">
+<div class="pair"><div><h5>{{t "In your app" "В приложении"}}</h5><pre tabindex="0"><code>service, err := auth.New(
+    storage, secret,
+)
+
+token, err := service.Login(
+    ctx, email, password,
+)
+if errors.Is(
+    err, models.<b>ErrInvalidCredentials</b>,
+) {
+    {{t "// wrong email or password" "// email или пароль неверны"}}
+}</code></pre></div><div><h5>{{t "Your storage" "Ваше хранилище"}}</h5><pre tabindex="0"><code>type UserProvider interface {
+    <b>SaveUser</b>(
+        ctx context.Context,
+        user *models.User,
+    ) error
+    <b>UserByEmail</b>(
+        ctx context.Context,
+        email string,
+    ) (*models.User, error)
+}</code></pre></div></div><p>{{t "The library does not bring a database driver or a web framework with it." "Драйвер базы и веб-фреймворк библиотека с собой не тянет."}}</p></div>
+</article>
+<article class="card sat white">{{template "art-bytes"}}<div class="txt"><h4><button aria-expanded="false">{{t "72 bytes" "72 байта"}}</button></h4><p>{{t "Longer passwords are rejected. It is the bcrypt limit." "Длиннее пароль не примут. Это предел bcrypt."}}</p></div>
+<div class="deep"><p id="b-l">{{t "A Latin letter takes 1 byte, a Cyrillic one takes 2, so a Russian password hits the limit twice as fast. Try it:" "Латинская буква занимает 1 байт, кириллица 2. Поэтому русский пароль упрётся в предел вдвое раньше. Попробуйте:"}}</p><input id="bytes-in" aria-labelledby="b-l" autocomplete="off" spellcheck="false" value="{{t "hello, gopher" "привет, gopher"}}"><div class="bytes" aria-hidden="true"></div><p id="bytes-out" aria-live="polite"></p></div>
+</article>
+<article class="card sat dark">{{template "art-token"}}<div class="txt"><h4><button aria-expanded="false">{{t "Token and errors" "Токен и ошибки"}}</button></h4><p>{{t "What the client gets after login." "Что получит клиент после входа."}}</p></div>
+<div class="deep">
+<div class="pair"><div><h5>{{t "The token, press a part" "Токен, нажмите на часть"}}</h5><div class="jwt"><button data-j="h" aria-pressed="false">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9</button><button data-j="p" aria-pressed="true">eyJleHAiOjE3OTg3NjE2MDAsInN1YiI6IjZmMWMyYTUyLTZhMGUtNGM1OS05ZDBiLTJmMWY2YTNmOWIxMSJ9</button><button data-j="s" aria-pressed="false">XFPj2a7H8YeMVJ2LWD5EZ7xIGgYJ8gGe3huplmQH2kY</button></div><p id="jwt-out" aria-live="polite">{{t "sub: the user ID. exp: issue time plus 24 hours. No email or roles inside." "sub: ID пользователя. exp: время выдачи плюс 24 часа. Ни email, ни ролей в токене нет."}}</p></div><div><h5>{{t "Error and HTTP code" "Ошибка и HTTP-код"}}</h5>
+<ul class="checks"><li><b>ErrEmptyEmail</b><span>400</span></li><li><b>ErrPassIsTooLong</b><span>400</span></li><li><b>ErrInvalidCredentials</b><span>401</span></li><li><b>ErrUserAlreadyExists</b><span>409</span></li></ul></div></div><p>{{t "Not there yet: token revocation and a configurable lifetime. The app checks the token on its own routes itself." "Чего пока нет: отзыва токена и настройки срока. Проверку токена на своих маршрутах пишет приложение."}}</p></div>
+</article></div>
 </section>
 
-<section class="about">
-<p>{{t "I write Go. At Visor I work on the offline service of a business system: CRM, stock, point of sale. I also built its installer." "Пишу на Go. В Visor работаю над офлайн-сервисом системы для бизнеса: CRM, склад, касса. Собрал для него установщик."}}</p>
-<p>{{t "I made" "Сделал"}} <a class="tag" href="portfolio.html#sso-auth">{{template "icon-go" .}}sso-auth</a>{{t ", so that registration and login do not have to be rewritten for every service." ", чтобы не писать регистрацию и вход заново в каждом сервисе."}} {{t "Now I am building" "Сейчас делаю"}} <a class="tag" href="portfolio.html#faizapp">{{template "icon-telegram" .}}faizapp</a>{{t ", a bot that collects and counts photo reports." ", бота, который принимает и считает фотоотчёты."}}</p>
-<p>{{t "I also send patches to" "Отправляю патчи в"}} <a class="tag" href="opensource.html">{{template "icon-github" .}}open source</a>{{t ": two are merged into kumo, an AWS emulator." ": два приняты в kumo, эмулятор AWS."}}</p>
+<div class="arrive">
+<article class="panel faiz" id="faizapp"><div class="in" style="display:contents">
+<h2>faizapp</h2><p class="short">{{t "A bot that counts photo reports" "Бот считает фотоотчёты"}}</p>
+<div class="top"><p class="desc">{{t "Field teams send photos to Telegram groups every day. The bot collects them, counts them and sends a report. Send a photo and follow it." "Полевые команды каждый день шлют фото в группы Telegram. Бот их собирает, считает и отправляет отчёт. Отправьте фото и проследите, что с ним будет."}}</p>
+<div class="act">
+<div class="ctl"><button class="go" data-p="add">{{t "Send a photo" "Отправить фото"}}</button><button data-p="dup">{{t "Send a duplicate" "Отправить дубль"}}</button><button data-p="crash">{{t "Crash a worker" "Уронить воркер"}}</button></div><p class="res" aria-live="polite">{{t "Demo: this is how a photo goes through the bot." "Демо: так фото проходит через бота."}}</p></div></div>{{template "flow" .}}</div>
+</article></div>
+<section class="more">{{template "view-faiz"}}<div class="say">
+<h3>{{t "A worker may go down, a photo may not" "Воркер может упасть, фото нет"}}</h3><div><p>{{t "Until the job is done, its row stays in the queue. If a worker goes down, its lock expires and another one takes the photo." "Пока задача не закончена, строка остаётся в очереди. Если воркер упал, его лок истекает и фото берёт другой."}}</p></div></div>
+<div class="wall">
+<article class="card sat lime on">{{template "art-save"}}<div class="txt"><h4><button aria-expanded="true">{{t "Save first" "Сначала сохранить"}}</button></h4><p>{{t "A photo gets into PostgreSQL before any processing." "Фото попадает в PostgreSQL ещё до обработки."}}</p></div>
+<div class="deep"><p>{{t "Process first and save later, and a crash takes the photo down with the process." "Если сначала обработать, а потом записать, при падении фото пропадёт вместе с процессом."}}</p><p>{{t "Here it is the other way round: first a row in the database, then the work. The bot restarts and the queue is still there." "Здесь наоборот: сначала строка в базе, потом работа. Бот перезапустился, а очередь на месте."}}</p><h5>{{t "Load" "Нагрузка"}}</h5><p>{{t "The target is 2,000–3,000 photos a day, about two a minute on average. Teams send them unevenly, so a burst lands in the database and the workers go through it at their own pace." "Цель: 2 000–3 000 фото в день, в среднем около двух в минуту. Команды шлют неровно, поэтому всплеск ложится в базу, а воркеры разбирают его в своём темпе."}}</p></div>
+</article>
+<article class="card sat dark">{{template "art-one"}}<div class="txt"><h4><button aria-expanded="false">{{t "One photo, one worker" "Одно фото, один воркер"}}</button></h4><p>{{t "Four workers stay out of each other’s way." "Четыре воркера не мешают друг другу."}}</p></div>
+<div class="deep"><h5>{{t "What SKIP LOCKED gives" "Что даёт SKIP LOCKED"}}</h5><p>{{t "A worker locks a row in the database. The others skip it and take the next free one at once." "Воркер блокирует строку в базе. Остальные её пропускают и сразу берут следующую свободную."}}</p><p>{{t "Without SKIP LOCKED they would stand and wait for the same row." "Без SKIP LOCKED они бы стояли и ждали, пока освободится та же строка."}}</p></div>
+</article>
+<article class="card sat white">{{template "art-five"}}<div class="txt"><h4><button aria-expanded="false">{{t "Five attempts" "Пять попыток"}}</button></h4><p>{{t "Then the job is set aside." "Потом задача откладывается."}}</p></div>
+<div class="deep"><h5>{{t "Why there is a limit" "Зачем нужен предел"}}</h5><p>{{t "Sometimes it is the job that is broken, not the worker. Without a limit it would return to the queue forever." "Бывает, что ломается не воркер, а сама задача. Без предела она возвращалась бы в очередь бесконечно."}}</p><p>{{t "After five failures it is set aside and does not hold up the rest." "После пяти неудач её откладывают, и она не держит остальных."}}</p></div>
+</article>
+<article class="card sat lime">{{template "art-road"}}<div class="txt"><h4><button aria-expanded="false">{{t "What is ready" "Что готово"}}</button></h4><p>{{t "Three parts work, the fourth is next." "Три части работают, четвёртая впереди."}}</p></div>
+<div class="deep">
+<ul class="checks"><li><b>{{t "Receiving photos" "Приём фото"}}</b><span>{{t "ready" "готово"}}</span></li><li><b>{{t "Queue and workers" "Очередь и воркеры"}}</b><span>{{t "ready" "готово"}}</span></li><li><b>{{t "Daily report" "Дневной отчёт"}}</b><span>{{t "ready" "готово"}}</span></li><li><b>{{t "Web panel: who is late with photos" "Веб-панель: кто опоздал с фото"}}</b><span>{{t "next" "дальше"}}</span></li></ul><p>{{t "A pilot is being prepared. The code is private, but I can walk you through the architecture on a call." "Сейчас готовится пилот. Код закрыт, но архитектуру покажу и разберу на созвоне."}}</p><a class="go" href="https://t.me/ibnmahmud08">{{t "Write on Telegram" "Написать в Telegram"}}</a></div>
+</article></div>
 </section>
 
-<section class="tech" id="tech">
-<div class="tech-head"><h2>{{t "What I use and where" "Чем пользуюсь и где"}}</h2><div class="tech-info" id="tech-info" aria-live="polite"></div></div>
-<ul class="tiles">
-<li><button type="button">{{template "icon-go" .}}<span class="hidden">Go</span></button><div><h3>Go</h3><p><a href="portfolio.html#sso-auth">sso-auth</a> {{t "is a Go library," "написан как библиотека,"}} <a href="portfolio.html#faizapp">faizapp</a> {{t "is a Go service. At Visor: the offline service and its installer." "как сервис. В Visor: офлайн-сервис и установщик."}}</p></div></li>
-<li><button type="button">{{template "icon-postgresql" .}}<span class="hidden">PostgreSQL</span></button><div><h3>PostgreSQL</h3><p>{{t "In" "В"}} <a href="portfolio.html#faizapp">faizapp</a> {{t "every photo is saved as a row before processing. Workers claim jobs with SKIP LOCKED." "каждое фото сначала становится строкой в базе. Воркеры берут задачи через SKIP LOCKED."}}</p></div></li>
-<li><button type="button">{{template "icon-jsonwebtokens" .}}<span class="hidden">JWT</span></button><div><h3>JWT</h3><p><a href="portfolio.html#sso-auth">sso-auth</a> {{t "signs a token with HS256 after a successful login. It is valid for 24 hours." "после входа подписывает токен HS256. Он действует 24 часа."}}</p></div></li>
-<li><button type="button"><span class="word">bcrypt</span></button><div><h3>bcrypt</h3><p><a href="portfolio.html#sso-auth">sso-auth</a> {{t "stores password hashes only and refuses passwords over 72 bytes, the bcrypt limit." "хранит только хеши и не принимает пароли длиннее 72 байт: это предел bcrypt."}}</p></div></li>
-<li><button type="button">{{template "icon-telegram" .}}<span class="hidden">Telegram Bot API</span></button><div><h3>Telegram Bot API</h3><p><a href="portfolio.html#faizapp">faizapp</a> {{t "collects photos from Telegram groups and sends daily reports on schedule." "собирает фото из групп Telegram и по расписанию отправляет дневные отчёты."}}</p></div></li>
-<li><button type="button">{{template "icon-githubactions" .}}<span class="hidden">GitHub Actions</span></button><div><h3>GitHub Actions</h3><p>{{t "In" "В"}} <a href="portfolio.html#sso-auth">sso-auth</a> {{t "every pull request runs tests with the race detector, vet and govulncheck. Coverage below 70% fails the build." "каждый PR проходит тесты с race detector, vet и govulncheck. При покрытии ниже 70% сборка падает."}}</p></div></li>
-</ul>
+<div class="arrive">
+<article class="panel os" id="open-source"><div class="in" style="display:contents">
+<h2>Open source</h2><p class="short">{{t "Two patches merged, three in review" "Два патча приняты, три на ревью"}}</p><p class="desc">{{t "Patches to other people’s Go projects: two merged, three in review." "Патчи в чужие проекты на Go: два приняты, три на ревью."}}</p>
+<div class="ctl"><button data-b="0">{{t "kumo: secrets" "kumo: секреты"}}</button><button data-b="1">{{t "kumo: tags" "kumo: теги"}}</button><button data-b="2">Cadence</button><button data-b="3">gVisor</button><button data-b="4">NanoMDM</button></div><p class="res" aria-live="polite"></p>
+<svg class="graph" aria-hidden="true"></svg></div>
+</article></div>
+<section class="more">{{template "view-os"}}<div class="say">
+<h3>{{t "Five patches to four projects" "Пять патчей в четыре проекта"}}</h3><div><p>{{t "Press a project to see what was wrong." "Нажмите на проект, чтобы увидеть, что было не так."}}</p></div></div>
+<div class="wall">
+<article class="card sat lime on">{{template "art-keys"}}<div class="txt"><h4><button aria-expanded="true">kumo</button></h4><p>{{t "An AWS emulator in Go. Two patches merged." "Эмулятор AWS на Go. Два патча приняты."}}</p></div>
+<div class="deep">
+<div class="pair"><div><h5>{{t "Secret replication" "Репликация секретов"}}</h5><p>{{t "Added secret replication to Secrets Manager." "Добавил репликацию секретов в Secrets Manager."}}</p><a class="go" href="https://github.com/sivchari/kumo/pull/1268">{{t "Open PR" "Открыть PR"}} #1268</a></div><div><h5>{{t "Tag length" "Длина тегов"}}</h5><p>{{t "Length was counted in bytes, and a Cyrillic letter takes 2 of them. Non-Latin tags were rejected before the limit. Now characters are counted." "Длину считали в байтах, а кириллица занимает 2 байта на букву. Теги не на латинице отклонялись раньше лимита. Теперь считаются символы."}}</p><a class="go" href="https://github.com/sivchari/kumo/pull/1269">{{t "Open PR" "Открыть PR"}} #1269</a></div></div></div>
+</article>
+<article class="card sat dark">{{template "art-fuzz"}}<div class="txt"><h4><button aria-expanded="false">Cadence</button></h4><p>{{t "An engine for long-running workflows. In review." "Движок для долгих процессов. На ревью."}}</p></div>
+<div class="deep"><h5>{{t "Catching a lost field" "Поймать потерянное поле"}}</h5><p>{{t "Config store mappers turn data from one form into another. Fuzz tests feed them random data and catch a field lost in conversion." "Мапперы config store переводят данные из одного вида в другой. Фаззинг-тесты подают случайные данные и ловят поле, потерянное при конвертации."}}</p><a class="go" href="https://github.com/cadence-workflow/cadence/pull/8974">{{t "Open PR" "Открыть PR"}} #8974</a></div>
+</article>
+<article class="card sat white">{{template "art-box"}}<div class="txt"><h4><button aria-expanded="false">gVisor</button></h4><p>{{t "A sandbox for containers. In review." "Песочница для контейнеров. На ревью."}}</p></div>
+<div class="deep"><h5>{{t "Which interface bind remembered" "Какой интерфейс запомнил bind"}}</h5><p>{{t "The test checks the NIC ID, the number of the network interface that a TCP bind records. For IPv4 and IPv6." "Тест проверяет NIC ID, то есть номер сетевого интерфейса, который запоминает TCP bind. Для IPv4 и IPv6."}}</p><a class="go" href="https://github.com/gvisor/gvisor/pull/18101">{{t "Open PR" "Открыть PR"}} #18101</a></div>
+</article>
+<article class="card sat dark">{{template "art-phones"}}<div class="txt"><h4><button aria-expanded="false">NanoMDM</button></h4><p>{{t "A server for Apple devices. In review." "Сервер для устройств Apple. На ревью."}}</p></div>
+<div class="deep"><h5>{{t "A test failed the second time" "Тест падал со второго раза"}}</h5><p>{{t "The patch runs the PostgreSQL storage tests in CI and fixes a test that failed on its second run." "Патч запускает тесты хранилища PostgreSQL в CI и чинит тест, который падал при втором запуске."}}</p><a class="go" href="https://github.com/micromdm/nanomdm/pull/306">{{t "Open PR" "Открыть PR"}} #306</a></div>
+</article></div>
 </section>
+
+<section class="me" id="me"><p>{{t "Since June 2026 I have worked at Visor on the offline service of a business system. I built its installer." "С июня 2026 работаю в Visor: офлайн-сервис системы для бизнеса. Собрал для него установщик."}}</p><p>{{t "I made" "Сделал"}} <a class="tag" href="#sso-auth">sso-auth</a>{{t ", am building" ", делаю"}} <a class="tag" href="#faizapp">faizapp</a> {{t "and send patches to" "и отправляю патчи в"}} <a class="tag" href="#open-source">open source</a>.</p><p>{{t "I completed the Go Backend course at Humo Bank Academy. I speak Tajik, Russian and English." "Прошёл курс Go Backend в Humo Bank Academy. Говорю на таджикском, русском и английском."}}</p>
+</section>
+<section class="tech"><canvas aria-hidden="true"></canvas><ul><li><button data-t="{{t "sso-auth is a library, faizapp is a service. At Visor: the offline service and its installer." "sso-auth написан как библиотека, faizapp как сервис. В Visor: офлайн-сервис и установщик."}}">Go</button></li><li><button data-t="{{t "In faizapp every photo first becomes a row in the database. Workers take jobs with SKIP LOCKED." "В faizapp каждое фото сначала становится строкой в базе. Воркеры берут задачи через SKIP LOCKED."}}">PostgreSQL</button></li><li><button data-t="{{t "After login sso-auth signs an HS256 token. It is valid for 24 hours." "sso-auth после входа подписывает токен HS256. Он действует 24 часа."}}">JWT</button></li><li><button data-t="{{t "sso-auth stores only hashes and rejects passwords longer than 72 bytes: the bcrypt limit." "sso-auth хранит только хеши и не принимает пароли длиннее 72 байт: это предел bcrypt."}}">bcrypt</button></li><li><button data-t="{{t "faizapp collects photos from Telegram groups and sends daily reports on schedule." "faizapp собирает фото из групп Telegram и по расписанию отправляет дневные отчёты."}}">Telegram Bot API</button></li><li><button data-t="{{t "In sso-auth every PR goes through go vet and tests with the race detector." "В sso-auth каждый PR проходит go vet и тесты с race detector."}}">GitHub Actions</button></li></ul><p class="about" aria-live="polite"></p>
+</section>
+</main>
+<footer class="contacts" id="contacts"><div class="ask-top">
+<h2>{{t "Got work in" "Есть задача на"}}&nbsp;Go?</h2><p>{{t "Pick a subject and I will prepare the rest. You can edit the text before sending." "Выберите, о чём речь, остальное подготовлю. Перед отправкой текст можно поправить."}}</p></div>
+<div class="ask-me">
+<form class="ask-form" action="https://formspree.io/f/mlgzvnav" method="post">
+<div role="group" aria-labelledby="q1"><p class="q" id="q1">{{t "What is it about" "О чём речь"}}</p>
+<div class="ctl"><button type="button" data-topic="job" aria-pressed="true">{{t "A job opening" "Есть вакансия"}}</button><button type="button" data-topic="code" aria-pressed="false">{{t "A project question" "Вопрос по проекту"}}</button><button type="button" data-topic="tip" aria-pressed="false">{{t "A piece of advice" "Есть совет"}}</button></div></div>
+<div role="group" aria-labelledby="q2"><p class="q" id="q2">{{t "Where to write" "Куда написать"}}</p>
+<div class="ctl"><button type="button" data-to="tg" aria-pressed="true">Telegram</button><button type="button" data-to="mail" aria-pressed="false">{{t "Email" "Почта"}}</button></div></div>
+<div class="by-mail"><label class="q" for="ask-mail">{{t "Your email, so I can reply" "Ваша почта, чтобы я ответил"}}</label><input id="ask-mail" name="email" type="email" autocomplete="email" required><input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+<div><label class="q" for="ask-text">{{t "Message" "Сообщение"}}</label><textarea id="ask-text" name="message" rows="4" required></textarea></div>
+<div class="ask-go"><a class="send" href="https://t.me/ibnmahmud08" target="_blank" rel="noopener">{{t "Open in Telegram" "Открыть в Telegram"}}</a><button class="send by-mail" type="submit">{{t "Send the letter" "Отправить письмо"}}</button><p class="ask-res" aria-live="polite"></p></div>
+</form>
+<svg class="ask-line" viewBox="0 0 720 420" aria-hidden="true"><path class="lane" data-lane="tg" d="M60 210H220C300 210 290 100 370 100H430C500 100 500 210 570 210H640"/><path class="lane" data-lane="mail" d="M60 210H220C300 210 290 320 370 320H430C500 320 500 210 570 210H640"/><path class="run"/>
+<circle class="stop" cx="60" cy="210" r="9"/><circle class="stop" cx="195" cy="210" r="9"/><circle class="stop" cx="400" cy="100" r="9"/><circle class="stop" cx="400" cy="320" r="9"/>
+<g class="home"><circle cx="640" cy="210" r="38"/><path d="M624 211l11 12l22 -26"/></g>
+<text x="60" y="165" text-anchor="middle">{{t "You" "Вы"}}</text><text class="topic" x="195" y="165" text-anchor="middle">{{t "Job" "Вакансия"}}</text><text x="400" y="58" text-anchor="middle" data-lane="tg">Telegram</text><text x="400" y="378" text-anchor="middle" data-lane="mail">{{t "Email" "Почта"}}</text><text x="700" y="290" text-anchor="end">{{t "Muhammad" "Мухаммад"}}</text><text class="clock" x="700" y="324" text-anchor="end">{{t "in Dushanbe" "в Душанбе"}}</text><text class="clock now" x="700" y="356" text-anchor="end"></text><circle class="dot" r="19"/></svg></div>
+<ul class="direct"><li><a href="https://t.me/ibnmahmud08"><b>Telegram</b><span>@ibnmahmud08</span></a></li><li><a href="mailto:mahmudi200102@gmail.com"><b>{{t "Email" "Почта"}}</b><span>mahmudi200102@gmail.com</span></a></li><li><a href="https://github.com/MahmudovMZ"><b>GitHub</b><span>MahmudovMZ</span></a></li><li><a href="https://www.linkedin.com/in/muhammadjon-mahmudov-238592381"><b>LinkedIn</b><span>{{t "Profile" "Профиль"}}</span></a></li><li><a href="{{.Root}}assets/Muhammad-Mahmudov-CV-{{.Lang}}.pdf"><b>{{t "Résumé" "Резюме"}}</b><span>PDF</span></a></li></ul></footer>
+<!-- The sso-auth section starts inside the sticky screen; without the morph it goes after it. -->
+<script>if(innerWidth<1024||matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('flat').replaceWith(document.getElementById('sso-auth'))</script>
+<script src="{{.Root}}assets/site.js"></script>
 {{end}}
+{{define "flow"}}<div class="flow" aria-hidden="true"><div class="fx chat"><h3>{{t "Chat" "Чат"}}<small>{{t "a Telegram group" "группа в Telegram"}}</small></h3><div class="msgs"></div></div>
+<div class="fx queue"><h3>{{t "Queue" "Очередь"}}<small>{{t "rows in PostgreSQL" "строки в PostgreSQL"}}</small></h3><div class="slots"><i></i><i></i><i></i><i></i></div></div>
+<div class="fx work"><h3>{{t "Workers" "Воркеры"}}<small>{{t "take one job each" "берут по одной задаче"}}</small></h3><div class="crew"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
+<div class="fx rep"><h3>{{t "Report" "Отчёт"}}<small>{{t "once a day, on schedule" "раз в день, по расписанию"}}</small></h3><p class="count"></p><p class="dups">{{t "duplicates:" "дублей:"}} 0</p></div></div>{{end}}
