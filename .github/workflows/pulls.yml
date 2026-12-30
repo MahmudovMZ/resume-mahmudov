@@ -1,0 +1,47 @@
+name: Update pull requests
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: pulls
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: npm ci --ignore-scripts
+      - run: go test ./...
+      - name: Ask GitHub and render the pages
+        run: go run . -update
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Print the résumé again if it changed
+        run: git diff --quiet -- cv.html ru/cv.html || go run . -pdf
+      - name: Publish
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update pull requests"
+          git push
+          # A push made with this token does not start a Pages build by itself.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}

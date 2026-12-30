@@ -19,7 +19,7 @@
 <div class="ctl mini"><button class="go" data-p="add">{{t "Send a photo" "Отправить фото"}}</button><button data-p="dup">{{t "Duplicate" "Дубль"}}</button></div>{{template "flow" .}}</div>
 </article>
 <article class="panel os cover"><div class="in" style="display:contents">
-<h2>Open source</h2><p class="short">{{t "Two patches merged, three in review" "Два патча приняты, три на ревью"}}</p>
+<h2>Open source</h2><p class="short">{{.Pulls.Summary}}</p>
 <svg class="graph" aria-hidden="true"></svg>
 <div class="ctl mini"><button data-b="merged">{{t "Merged" "Принятые"}}</button><button data-b="open">{{t "In review" "На ревью"}}</button></div></div>
 </article>
@@ -103,26 +103,30 @@ if errors.Is(
 
 <div class="arrive">
 <article class="panel os" id="open-source"><div class="in" style="display:contents">
-<h2>Open source</h2><p class="short">{{t "Two patches merged, three in review" "Два патча приняты, три на ревью"}}</p><p class="desc">{{t "Patches to other people’s Go projects: two merged, three in review." "Патчи в чужие проекты на Go: два приняты, три на ревью."}}</p>
-<div class="ctl"><button data-b="0">{{t "kumo: secrets" "kumo: секреты"}}</button><button data-b="1">{{t "kumo: tags" "kumo: теги"}}</button><button data-b="2">Cadence</button><button data-b="3">gVisor</button><button data-b="4">NanoMDM</button></div><p class="res" aria-live="polite"></p>
+<h2>Open source</h2><p class="short">{{.Pulls.Summary}}</p><p class="desc">{{t "Patches to other people’s projects:" "Патчи в чужие проекты:"}} {{.Pulls.Brief}}.</p>
+<div class="ctl">{{if .Pulls.Has "sivchari/kumo#1268"}}<button data-b="sivchari/kumo#1268">{{t "kumo: secrets" "kumo: секреты"}}</button>{{end}}{{if .Pulls.Has "sivchari/kumo#1269"}}<button data-b="sivchari/kumo#1269">{{t "kumo: tags" "kumo: теги"}}</button>{{end}}{{if .Pulls.Has "cadence-workflow/cadence#8974"}}<button data-b="cadence-workflow/cadence#8974">Cadence</button>{{end}}{{if .Pulls.Has "gvisor/gvisor#18101"}}<button data-b="gvisor/gvisor#18101">gVisor</button>{{end}}{{if .Pulls.Has "micromdm/nanomdm#306"}}<button data-b="micromdm/nanomdm#306">NanoMDM</button>{{end}}</div><p class="res" aria-live="polite"></p>
 <svg class="graph" aria-hidden="true"></svg></div>
 </article></div>
 <section class="more">{{template "view-os"}}<div class="say">
-<h3>{{t "Five patches to four projects" "Пять патчей в четыре проекта"}}</h3><div><p>{{t "Press a project to see what was wrong." "Нажмите на проект, чтобы увидеть, что было не так."}}</p></div></div>
+<h3>{{.Pulls.Scope}}</h3><div><p>{{t "Press a project to see what was wrong." "Нажмите на проект, чтобы увидеть, что было не так."}}</p></div></div>
 <div class="wall">
-<article class="card sat lime on">{{template "art-keys"}}<div class="txt"><h4><button aria-expanded="true">kumo</button></h4><p>{{t "An AWS emulator in Go. Two patches merged." "Эмулятор AWS на Go. Два патча приняты."}}</p></div>
+<article class="card sat lime on">{{template "art-keys"}}<div class="txt"><h4><button aria-expanded="true">kumo</button></h4><p>{{t "An AWS emulator in Go." "Эмулятор AWS на Go."}} {{.Pulls.Status "sivchari/kumo"}}</p></div>
 <div class="deep">
 <div class="pair"><div><h5>{{t "Secret replication" "Репликация секретов"}}</h5><p>{{t "Added secret replication to Secrets Manager." "Добавил репликацию секретов в Secrets Manager."}}</p><a class="go" href="https://github.com/sivchari/kumo/pull/1268">{{t "Open PR" "Открыть PR"}} #1268</a></div><div><h5>{{t "Tag length" "Длина тегов"}}</h5><p>{{t "Length was counted in bytes, and a Cyrillic letter takes 2 of them. Non-Latin tags were rejected before the limit. Now characters are counted." "Длину считали в байтах, а кириллица занимает 2 байта на букву. Теги не на латинице отклонялись раньше лимита. Теперь считаются символы."}}</p><a class="go" href="https://github.com/sivchari/kumo/pull/1269">{{t "Open PR" "Открыть PR"}} #1269</a></div></div></div>
 </article>
-<article class="card sat dark">{{template "art-fuzz"}}<div class="txt"><h4><button aria-expanded="false">Cadence</button></h4><p>{{t "An engine for long-running workflows. In review." "Движок для долгих процессов. На ревью."}}</p></div>
+{{if .Pulls.Has "cadence-workflow/cadence#8974"}}<article class="card sat dark">{{template "art-fuzz"}}<div class="txt"><h4><button aria-expanded="false">Cadence</button></h4><p>{{t "An engine for long-running workflows." "Движок для долгих процессов."}} {{.Pulls.Status "cadence-workflow/cadence"}}</p></div>
 <div class="deep"><h5>{{t "Catching a lost field" "Поймать потерянное поле"}}</h5><p>{{t "Config store mappers turn data from one form into another. Fuzz tests feed them random data and catch a field lost in conversion." "Мапперы config store переводят данные из одного вида в другой. Фаззинг-тесты подают случайные данные и ловят поле, потерянное при конвертации."}}</p><a class="go" href="https://github.com/cadence-workflow/cadence/pull/8974">{{t "Open PR" "Открыть PR"}} #8974</a></div>
-</article>
-<article class="card sat white">{{template "art-box"}}<div class="txt"><h4><button aria-expanded="false">gVisor</button></h4><p>{{t "A sandbox for containers. In review." "Песочница для контейнеров. На ревью."}}</p></div>
+</article>{{end}}
+{{if .Pulls.Has "gvisor/gvisor#18101"}}<article class="card sat white">{{template "art-box"}}<div class="txt"><h4><button aria-expanded="false">gVisor</button></h4><p>{{t "A sandbox for containers." "Песочница для контейнеров."}} {{.Pulls.Status "gvisor/gvisor"}}</p></div>
 <div class="deep"><h5>{{t "Which interface bind remembered" "Какой интерфейс запомнил bind"}}</h5><p>{{t "The test checks the NIC ID, the number of the network interface that a TCP bind records. For IPv4 and IPv6." "Тест проверяет NIC ID, то есть номер сетевого интерфейса, который запоминает TCP bind. Для IPv4 и IPv6."}}</p><a class="go" href="https://github.com/gvisor/gvisor/pull/18101">{{t "Open PR" "Открыть PR"}} #18101</a></div>
-</article>
-<article class="card sat dark">{{template "art-phones"}}<div class="txt"><h4><button aria-expanded="false">NanoMDM</button></h4><p>{{t "A server for Apple devices. In review." "Сервер для устройств Apple. На ревью."}}</p></div>
+</article>{{end}}
+{{if .Pulls.Has "micromdm/nanomdm#306"}}<article class="card sat dark">{{template "art-phones"}}<div class="txt"><h4><button aria-expanded="false">NanoMDM</button></h4><p>{{t "A server for Apple devices." "Сервер для устройств Apple."}} {{.Pulls.Status "micromdm/nanomdm"}}</p></div>
 <div class="deep"><h5>{{t "A test failed the second time" "Тест падал со второго раза"}}</h5><p>{{t "The patch runs the PostgreSQL storage tests in CI and fixes a test that failed on its second run." "Патч запускает тесты хранилища PostgreSQL в CI и чинит тест, который падал при втором запуске."}}</p><a class="go" href="https://github.com/micromdm/nanomdm/pull/306">{{t "Open PR" "Открыть PR"}} #306</a></div>
-</article></div>
+</article>{{end}}</div>
+{{with .Pulls.Others}}<h3 class="also">{{t "More patches" "Ещё патчи"}}</h3>
+<ul class="patches">{{range .}}<li><b>{{.Name}}</b><a href="{{.URL}}" lang="en">{{.Title}}</a><span>{{$.Pulls.State .}}</span></li>{{end}}</ul>{{end}}{{if .Pulls.More}}
+<p class="also"><a href="{{.Pulls.AllURL}}">{{t "All pull requests on GitHub" "Все PR на GitHub"}}</a></p>{{end}}
+<script type="application/json" id="pulls">{{.Pulls.States}}</script>
 </section>
 
 <section class="me" id="me"><p>{{t "Since June 2026 I have worked at Visor on the offline service of a business system. I built its installer." "С июня 2026 работаю в Visor: офлайн-сервис системы для бизнеса. Собрал для него установщик."}}</p><p>{{t "I made" "Сделал"}} <a class="tag" href="#sso-auth">sso-auth</a>{{t ", am building" ", делаю"}} <a class="tag" href="#faizapp">faizapp</a> {{t "and send patches to" "и отправляю патчи в"}} <a class="tag" href="#open-source">open source</a>.</p><p>{{t "I completed the Go Backend course at Humo Bank Academy. I speak Tajik, Russian and English." "Прошёл курс Go Backend в Humo Bank Academy. Говорю на таджикском, русском и английском."}}</p>

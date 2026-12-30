@@ -1,8 +1,12 @@
 // Command resume-mahmudov renders templates/ into static pages for GitHub Pages.
 // Every page exists in English (root) and Russian (ru/).
+//
+// With -update it first asks GitHub for my pull requests, with -pdf it prints the résumé pages to PDF.
 package main
 
 import (
+	"context"
+	"flag"
 	"fmt"
 	"html/template"
 	"log"
@@ -18,15 +22,38 @@ type page struct {
 	Root   string // path from the page to the site root
 	Alt    string // the same page in the other language
 	Target string // section of the home page an old address leads to
+	Pulls  board  // pull requests to other projects
 }
 
 func main() {
-	if err := build(); err != nil {
+	update := flag.Bool("update", false, "ask GitHub for the pull requests first")
+	pdf := flag.Bool("pdf", false, "print the résumé pages to PDF")
+	flag.Parse()
+	if err := run(context.Background(), *update, *pdf); err != nil {
 		log.Fatal(err)
 	}
 }
 
+func run(ctx context.Context, update, pdf bool) error {
+	if update {
+		if err := updatePulls(ctx); err != nil {
+			return fmt.Errorf("update pull requests: %w", err)
+		}
+	}
+	if err := build(); err != nil {
+		return err
+	}
+	if pdf {
+		return printCVs(ctx)
+	}
+	return nil
+}
+
 func build() error {
+	pulls, err := loadPulls()
+	if err != nil {
+		return err
+	}
 	if err := bundle(); err != nil {
 		return err
 	}
@@ -38,7 +65,7 @@ func build() error {
 			{Name: "about", Target: "me"},
 		} {
 			dir := "."
-			p.Lang, p.Alt = lang, "ru/"+p.Name+".html"
+			p.Lang, p.Alt, p.Pulls = lang, "ru/"+p.Name+".html", board{lang, pulls}
 			if lang == "ru" {
 				dir, p.Root, p.Alt = "ru", "../", "../"+p.Name+".html"
 			}

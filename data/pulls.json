@@ -1,0 +1,32 @@
+[
+  {
+    "repo": "cadence-workflow/cadence",
+    "number": 8974,
+    "title": "test(mapper): add fuzz tests to thrift configStore mappers",
+    "merged": false
+  },
+  {
+    "repo": "sivchari/kumo",
+    "number": 1269,
+    "title": "fix(secretsmanager): count tag lengths in characters, not bytes",
+    "merged": true
+  },
+  {
+    "repo": "sivchari/kumo",
+    "number": 1268,
+    "title": "feat(secretsmanager): add secret replication",
+    "merged": true
+  },
+  {
+    "repo": "gvisor/gvisor",
+    "number": 18101,
+    "title": "tcp: test that bind records the bound NIC ID",
+    "merged": false
+  },
+  {
+    "repo": "micromdm/nanomdm",
+    "number": 306,
+    "title": "ci: add PostgreSQL storage tests",
+    "merged": false
+  }
+]

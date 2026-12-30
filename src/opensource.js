@@ -1,13 +1,15 @@
 import { $, $$, gsap, still, tr } from './util.js'
 
 // ---------- open source: branches ----------
+// true: merged, false: in review. A pull request closed without merging is not here.
+const STATE = JSON.parse($('#pulls').textContent)
 const PRS = [
-  { d: 'M60 330C120 330 110 190 170 190H240C300 190 290 330 350 330', c: [350, 330], merged: true, n: 'kumo', l: [205, 160], t: tr('kumo, merged: secret replication in Secrets Manager.', 'kumo, принят: репликация секретов в Secrets Manager.') },
-  { d: 'M290 330C360 330 340 90 410 90H450C520 90 500 330 570 330', c: [570, 330], merged: true, n: 'kumo', l: [430, 60], t: tr('kumo, merged: tag length is counted in characters, not bytes. Non-Latin tags were rejected before the limit.', 'kumo, принят: длина тегов считается в символах, а не в байтах. Теги не на латинице отклонялись раньше лимита.') },
-  { d: 'M490 330C560 330 540 200 610 200H630', c: [646, 200], n: 'Cadence', l: [606, 160], t: tr('Cadence, in review: fuzz tests for the config store mappers. They catch a field lost in conversion.', 'Cadence, на ревью: фаззинг-тесты мапперов config store. Ловят поле, потерянное при конвертации.') },
-  { d: 'M640 330C720 330 700 90 780 90H830', c: [848, 90], n: 'gVisor', l: [822, 58], t: tr('gVisor, in review: a test for the NIC ID recorded by a TCP bind, for IPv4 and IPv6.', 'gVisor, на ревью: тест на NIC ID, который запоминает TCP bind, для IPv4 и IPv6.') },
-  { d: 'M780 330C850 330 830 220 900 220H925', c: [943, 220], n: 'NanoMDM', l: [896, 178], t: tr('NanoMDM, in review: PostgreSQL storage tests in CI and a fix for a test that failed on its second run.', 'NanoMDM, на ревью: тесты хранилища PostgreSQL в CI и починка теста, который падал при втором запуске.') },
-]
+  { d: 'M60 330C120 330 110 190 170 190H240C300 190 290 330 350 330', c: [350, 330], n: 'kumo', l: [205, 160], key: 'sivchari/kumo#1268', t: tr('secret replication in Secrets Manager.', 'репликация секретов в Secrets Manager.') },
+  { d: 'M290 330C360 330 340 90 410 90H450C520 90 500 330 570 330', c: [570, 330], n: 'kumo', l: [430, 60], key: 'sivchari/kumo#1269', t: tr('tag length is counted in characters, not bytes. Non-Latin tags were rejected before the limit.', 'длина тегов считается в символах, а не в байтах. Теги не на латинице отклонялись раньше лимита.') },
+  { d: 'M490 330C560 330 540 200 610 200H630', c: [646, 200], n: 'Cadence', l: [606, 160], key: 'cadence-workflow/cadence#8974', t: tr('fuzz tests for the config store mappers. They catch a field lost in conversion.', 'фаззинг-тесты мапперов config store. Ловят поле, потерянное при конвертации.') },
+  { d: 'M640 330C720 330 700 90 780 90H830', c: [848, 90], n: 'gVisor', l: [822, 58], key: 'gvisor/gvisor#18101', t: tr('a test for the NIC ID recorded by a TCP bind, for IPv4 and IPv6.', 'тест на NIC ID, который запоминает TCP bind, для IPv4 и IPv6.') },
+  { d: 'M780 330C850 330 830 220 900 220H925', c: [943, 220], n: 'NanoMDM', l: [896, 178], key: 'micromdm/nanomdm#306', t: tr('PostgreSQL storage tests in CI and a fix for a test that failed on its second run.', 'тесты хранилища PostgreSQL в CI и починка теста, который падал при втором запуске.') },
+].filter((p) => p.key in STATE).map((p) => ({ ...p, merged: STATE[p.key], t: p.n + (STATE[p.key] ? tr(', merged: ', ', принят: ') : tr(', in review: ', ', на ревью: ')) + p.t }))
 export function branches(root) {
   const svg = $('.graph', root), res = $('.res', root)
   svg.setAttribute('viewBox', '0 10 1000 370')
@@ -22,8 +24,11 @@ export function branches(root) {
     }
     if (res && list.length === 1) res.textContent = PRS[list[0]].t
   }
-  const group = { merged: [0, 1], open: [2, 3, 4] }
-  $$('[data-b]', root).forEach((b) => { b.onclick = () => pick(group[b.dataset.b] || [+b.dataset.b], b.dataset.b) })
-  gs.forEach((g, i) => { g.onclick = () => ($('[data-b="' + i + '"]', root) ? pick([i], String(i)) : pick(i < 2 ? group.merged : group.open, i < 2 ? 'merged' : 'open')) })
-  if ($('[data-b="0"]', root)) pick([0], '0'); else pick(group.merged, 'merged')
+  const only = (merged) => PRS.flatMap((p, i) => (p.merged === merged ? [i] : []))
+  const group = { merged: only(true), open: only(false) }, find = (key) => group[key] || [PRS.findIndex((p) => p.key === key)]
+  $$('[data-b]', root).forEach((b) => { if (group[b.dataset.b]?.length === 0) b.remove(); else b.onclick = () => pick(find(b.dataset.b), b.dataset.b) })
+  // The small card has buttons for the groups, the full one has a button for each pull request.
+  const keys = $$('[data-b]', root).map((b) => b.dataset.b)
+  gs.forEach((g, i) => { g.onclick = () => { const key = keys.includes(PRS[i].key) ? PRS[i].key : PRS[i].merged ? 'merged' : 'open'; pick(find(key), key) } })
+  if (keys.length) pick(find(keys[0]), keys[0])
 }

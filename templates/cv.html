@@ -7,9 +7,8 @@
 <dl><div><dt>Visor</dt><dd>{{t "Go developer, since June 2026. Offline service of a business system. Built its Windows installer in Go, which downloads the current release during setup; automatic start and recovery of the service." "Go-разработчик, с июня 2026. Офлайн-сервис бизнес-системы. Написал на Go установщик для Windows, который при установке скачивает актуальный релиз; автозапуск и восстановление службы."}}</dd></div></dl>
 <h2>{{t "Open source" "Открытый код"}}</h2>
 <dl>
-<div><dt>kumo</dt><dd>{{t "Two merged pull requests in an AWS emulator written in Go: " "Два принятых PR в эмулятор AWS на Go: "}}<a href="https://github.com/sivchari/kumo/pull/1268">{{t "secret replication" "репликация секретов"}}</a>{{t " and " " и "}}<a href="https://github.com/sivchari/kumo/pull/1269">{{t "tag length limits" "лимиты длины тегов"}}</a>.</dd></div>
-<div><dt>gVisor, Cadence, NanoMDM</dt><dd>{{t "Pull requests in review: " "PR на ревью: "}}<a href="https://github.com/gvisor/gvisor/pull/18101">{{t "TCP bind test" "тест TCP bind"}}</a>, <a href="https://github.com/cadence-workflow/cadence/pull/8974">{{t "fuzz tests for mappers" "фаззинг-тесты мапперов"}}</a>, <a href="https://github.com/micromdm/nanomdm/pull/306">{{t "PostgreSQL tests in CI" "тесты PostgreSQL в CI"}}</a>.</dd></div>
-</dl>
+{{range .Pulls.CV}}<div><dt>{{.Name}}</dt><dd>{{with .About}}{{.}} {{end}}{{range $i, $g := .Groups}}{{if $i}} {{end}}{{.Label}}: {{range $j, $l := .Links}}{{if $j}}, {{end}}<a href="{{.URL}}">{{.Text}}</a>{{end}}.{{end}}</dd></div>
+{{end}}</dl>
 <h2>{{t "Projects" "Проекты"}}</h2>
 <dl>
 <div><dt><a href="https://github.com/MahmudovMZ/sso-auth">sso-auth</a></dt><dd>{{t "Open-source Go library for registration and JWT login. Storage behind a two-method interface, exported errors, tests with the race detector in CI." "Открытая библиотека на Go для регистрации и входа по JWT. Хранилище за интерфейсом из двух методов, экспортируемые ошибки, тесты с race detector в CI."}}</dd></div>
