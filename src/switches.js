@@ -26,16 +26,22 @@ import { $, $$, still } from './util.js'
   }
   theme.onclick = async () => {
     if (still || !document.startViewTransition) return turn()
-    const b = theme.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2
-    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
-    // Night spreads from the switch, day calls it back in.
-    const back = root.dataset.theme === 'night'
+    // Night spreads from the sun, day calls it back to the same point.
+    const back = root.dataset.theme === 'night', sun = $('.s', theme).getBoundingClientRect(), b = theme.getBoundingClientRect()
     root.classList.add('turning')
     root.classList.toggle('back', back)
-    const wave = [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`]
     const v = document.startViewTransition(turn)
     v.finished.finally(() => root.classList.remove('turning', 'back'))
-    await v.ready.then(() => root.animate({ clipPath: back ? wave.reverse() : wave }, { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both', pseudoElement: `::view-transition-${back ? 'old' : 'new'}(root)` }), () => {})
+    try { await v.ready } catch { return }
+    // On phones the transition is drawn from the top of the screen, under the address bar, and the page starts lower.
+    // So the place of the switch is taken from the transition itself.
+    const box = (name) => getComputedStyle(root, `::view-transition-group(${name})`)
+    const at = new DOMMatrix(box('theme').transform), all = box('root')
+    const x = at.e + sun.left - b.left + sun.width / 2, y = at.f + sun.top - b.top + sun.height / 2
+    const w = parseFloat(all.width) || innerWidth, h = parseFloat(all.height) || innerHeight
+    const r = Math.hypot(Math.max(x, w - x), Math.max(y, h - y))
+    const wave = [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`]
+    root.animate({ clipPath: back ? wave.reverse() : wave }, { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'both', pseudoElement: `::view-transition-${back ? 'old' : 'new'}(root)` })
   }
   sync()
   // The other language opens at the same place of the page.
