@@ -3,8 +3,8 @@
 <section class="hero" id="scheduler">
 <p class="top"><span>Junior Go Developer, {{t "Dushanbe" "Душанбе"}}</span><a href="{{.Alt}}" lang="{{t "ru" "en"}}" hreflang="{{t "ru" "en"}}">{{t "Русский" "English"}}</a></p>
 <div class="lanes">
-<h1><span class="lane"><b>{{t "Muhammad" "Мухаммад"}}</b><i></i></span> <span class="lane"><b>{{t "Mahmudov" "Махмудов"}}</b><i></i></span></h1>
-<div class="lane"><i></i></div><div class="lane"><i></i></div><div class="lane phone"><i></i></div><div class="lane phone"><i></i></div>
+<h1><span class="lane"><b>{{t "Muhammad" "Мухаммад"}}<i></i></b></span> <span class="lane"><b>{{t "Mahmudov" "Махмудов"}}<i></i></b></span></h1>
+<div class="lane"><b>&#8203;<i></i></b></div><div class="lane"><b>&#8203;<i></i></b></div><div class="lane phone"><b>&#8203;<i></i></b></div><div class="lane phone"><b>&#8203;<i></i></b></div>
 <canvas aria-hidden="true"></canvas>
 </div>
 <div class="bottom">
@@ -17,11 +17,11 @@
 <section class="about">
 <p>{{t "I write Go. At Visor I work on the offline service of a business system: CRM, stock, point of sale. I also built its installer." "Пишу на Go. В Visor работаю над офлайн-сервисом системы для бизнеса: CRM, склад, касса. Собрал для него установщик."}}</p>
 <p>{{t "I made" "Сделал"}} <a class="tag" href="portfolio.html#sso-auth">{{template "icon-go" .}}sso-auth</a>{{t ", so that registration and login do not have to be rewritten for every service." ", чтобы не писать регистрацию и вход заново в каждом сервисе."}} {{t "Now I am building" "Сейчас делаю"}} <a class="tag" href="portfolio.html#faizapp">{{template "icon-telegram" .}}faizapp</a>{{t ", a bot that collects and counts photo reports." ", бота, который принимает и считает фотоотчёты."}}</p>
-<p>{{t "I also send patches to" "Отправляю патчи в"}} <a class="tag" href="opensource.html">{{template "icon-githubactions" .}}open source</a>{{t ": two are merged into kumo, an AWS emulator." ": два приняты в kumo, эмулятор AWS."}}</p>
+<p>{{t "I also send patches to" "Отправляю патчи в"}} <a class="tag" href="opensource.html">{{template "icon-github" .}}open source</a>{{t ": two are merged into kumo, an AWS emulator." ": два приняты в kumo, эмулятор AWS."}}</p>
 </section>
 
 <section class="tech" id="tech">
-<div class="tech-head"><h2>{{t "What I use and where" "Чем пользуюсь и где"}}</h2><div class="tech-info" id="tech-info" aria-live="polite"></div></div>
+<div class="tech-head"><h2>{{t "What I use and where" "Чем пользуюсь и где"}}</h2><div class="tech-info" id="tech-info" aria-live="polite"></div></div>
 <ul class="tiles">
 <li><button type="button">{{template "icon-go" .}}<span class="hidden">Go</span></button><div><h3>Go</h3><p><a href="portfolio.html#sso-auth">sso-auth</a> {{t "is a Go library," "написан как библиотека,"}} <a href="portfolio.html#faizapp">faizapp</a> {{t "is a Go service. At Visor: the offline service and its installer." "как сервис. В Visor: офлайн-сервис и установщик."}}</p></div></li>
 <li><button type="button">{{template "icon-postgresql" .}}<span class="hidden">PostgreSQL</span></button><div><h3>PostgreSQL</h3><p>{{t "In" "В"}} <a href="portfolio.html#faizapp">faizapp</a> {{t "every photo is saved as a row before processing. Workers claim jobs with SKIP LOCKED." "каждое фото сначала становится строкой в базе. Воркеры берут задачи через SKIP LOCKED."}}</p></div></li>

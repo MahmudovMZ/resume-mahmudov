@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open source, Мухаммад Махмудов</title>
+<meta name="description" content="Go backend-разработчик из Душанбе. Принятые патчи в kumo, открытая библиотека авторизации, продакшен на Go в Visor.">
+<meta property="og:title" content="Open source, Мухаммад Махмудов">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="../opensource.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+try { var saved = localStorage.getItem('theme'); if (saved) document.documentElement.dataset.theme = saved } catch (e) {}
+</script>
+<script src="../assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">К содержанию</a>
+<div class="page">
+<nav class="menu" aria-label="Главное меню">
+<ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="portfolio.html">Проекты</a></li>
+<li><a href="about.html">Обо мне</a></li>
+<li><a href="cv.html">Резюме</a></li>
+</ul>
+</nav>
+<div class="column">
+<div class="top">
+<span class="top-name">Мухаммад Махмудов</span>
+<a href="../opensource.html" lang="en">English</a><b>Русский</b>
+<button type="button" id="theme" data-dark="Тёмная тема" data-light="Светлая тема" hidden></button>
+</div>
+<main id="content">
+
+<section class="hero"><h1>Open source</h1><p class="lead">Патчи, которые я отправил в чужие проекты на Go.</p></section>
+<section>
+<div class="rows prs">
+<div class="row"><span class="status merged">Принят</span><b>kumo</b><p><a href="https://github.com/sivchari/kumo/pull/1268">Репликация секретов в Secrets Manager</a> в эмуляторе AWS на Go.</p></div>
+<div class="row"><span class="status merged">Принят</span><b>kumo</b><p><a href="https://github.com/sivchari/kumo/pull/1269">Длина тегов в символах, а не в байтах</a>. Теги не на латинице отклонялись раньше лимита.</p></div>
+<div class="row" data-pr="cadence-workflow/cadence/pulls/8974"><span class="status" data-merged="Принят">На ревью</span><b>Cadence</b><p><a href="https://github.com/cadence-workflow/cadence/pull/8974">Фаззинг-тесты мапперов config store</a>. Ловят поле, потерянное при конвертации.</p></div>
+<div class="row" data-pr="gvisor/gvisor/pulls/18101"><span class="status" data-merged="Принят">На ревью</span><b>gVisor</b><p><a href="https://github.com/gvisor/gvisor/pull/18101">Тест на NIC ID, который запоминает TCP bind</a>, для IPv4 и IPv6.</p></div>
+<div class="row" data-pr="micromdm/nanomdm/pulls/306"><span class="status" data-merged="Принят">На ревью</span><b>NanoMDM</b><p><a href="https://github.com/micromdm/nanomdm/pull/306">Тесты хранилища PostgreSQL в CI</a> и починка теста, который падал при втором запуске.</p></div>
+</div>
+</section>
+
+</main>
+</div>
+<footer>
+<section class="ticket" aria-labelledby="contact">
+<div class="ticket-main">
+<h2 id="contact">Контакты</h2>
+<div>
+<a class="email" id="email" href="mailto:mahmudi200102@gmail.com">mahmudi200102@gmail.com</a>
+<p class="small" id="copy-note" aria-live="polite" data-hint="Нажмите, чтобы скопировать" data-done="Скопировано"></p>
+</div>
+<p class="links">
+<a href="https://t.me/ibnmahmud08">Telegram</a>
+<a href="https://github.com/MahmudovMZ">GitHub</a>
+<a href="https://www.linkedin.com/in/muhammadjon-mahmudov-238592381">LinkedIn</a>
+</p>
+</div>
+<div class="ticket-stub">
+<div class="clock" id="clock" hidden>
+<p class="small">Сейчас в Душанбе</p>
+<p class="time" id="time-here"></p>
+<div id="yours">
+<p class="small">Ваше время</p>
+<p class="time time-small" id="time-yours"></p>
+<p class="small" id="time-diff" data-behind="позади меня" data-ahead="впереди меня"></p>
+</div>
+</div>
+<a class="button" href="../assets/Muhammad-Mahmudov-CV-ru.pdf" download>Скачать резюме</a>
+</div>
+</section>
+</footer>
+</div>
+</body>
+</html>

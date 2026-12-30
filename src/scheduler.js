@@ -33,7 +33,7 @@ export function scheduler(root, still) {
     lanes = [...box.querySelectorAll('.lane')].filter((el) => el.offsetParent !== null).map((el) => {
       const row = el.getBoundingClientRect()
       const band = el.querySelector('i').getBoundingClientRect() // 1ex tall, sits on the baseline
-      const name = el.querySelector('b')?.getBoundingClientRect()
+      const name = el.closest('h1') && el.querySelector('b').getBoundingClientRect()
       return {
         top: row.top - base.top,
         bottom: row.bottom - base.top,
@@ -42,7 +42,7 @@ export function scheduler(root, still) {
         left: name ? name.right - base.left + band.height * 0.3 : 0,
         end: 0,
       }
-    })
+    }).filter((l) => width - l.left > width * 0.2) // on a phone the name needs its lanes to itself
     unit = lanes[lanes.length - 1].h * 1.2
   }
 
@@ -80,6 +80,7 @@ export function scheduler(root, still) {
       let w = b.w
       if (x + w <= near.left || x > width) continue
       if (x < near.left) { w -= near.left - x; x = near.left }
+      if (near.left && w < h * 0.2) continue // no slivers next to the name
       const age = batch - b.batch
       ctx.fillStyle = age === 0 ? MINT : age === 1 ? SAGE : PINE
       ctx.fillRect(x, y, w, h)
