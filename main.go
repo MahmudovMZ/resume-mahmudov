@@ -6,6 +6,7 @@ package main
 
 import (
 	"context"
+	"crypto/sha256"
 	"flag"
 	"fmt"
 	"html/template"
@@ -96,6 +97,17 @@ func bundle() error {
 	return nil
 }
 
+// asset returns the address of a file with a mark of its content,
+// so that browsers never keep an old copy after the site changes.
+func asset(root, name string) (string, error) {
+	b, err := os.ReadFile("assets/" + name)
+	if err != nil {
+		return "", err
+	}
+	sum := sha256.Sum256(b)
+	return fmt.Sprintf("%sassets/%s?v=%x", root, name, sum[:4]), nil
+}
+
 func render(dir string, p page) (err error) {
 	funcs := template.FuncMap{
 		// t picks the text for the language of the page.
@@ -105,6 +117,7 @@ func render(dir string, p page) (err error) {
 			}
 			return en
 		},
+		"asset": func(name string) (string, error) { return asset(p.Root, name) },
 	}
 	files := []string{"templates/base.html", "templates/art.html", "templates/" + p.Name + ".html"}
 	if p.Target != "" {

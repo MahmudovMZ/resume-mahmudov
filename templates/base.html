@@ -30,7 +30,7 @@
   if (saved.theme ? saved.theme === 'night' : matchMedia('(prefers-color-scheme: dark)').matches) d.dataset.theme = 'night'
 })(document.documentElement)
 </script>
-<link rel="stylesheet" href="{{.Root}}assets/{{if eq .Name "cv"}}cv{{else}}site{{end}}.css">
+<link rel="stylesheet" href="{{if eq .Name "cv"}}{{asset "cv.css"}}{{else}}{{asset "site.css"}}{{end}}">
 </head>
 <body>
 {{- if eq .Name "index"}}

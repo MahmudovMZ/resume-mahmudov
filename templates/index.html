@@ -153,7 +153,7 @@ if errors.Is(
 <ul class="direct"><li><a href="https://t.me/ibnmahmud08"><b>Telegram</b><span>@ibnmahmud08</span></a></li><li><a href="mailto:mahmudi200102@gmail.com"><b>{{t "Email" "Почта"}}</b><span>mahmudi200102@gmail.com</span></a></li><li><a href="https://github.com/MahmudovMZ"><b>GitHub</b><span>MahmudovMZ</span></a></li><li><a href="https://www.linkedin.com/in/muhammadjon-mahmudov-238592381"><b>LinkedIn</b><span>{{t "Profile" "Профиль"}}</span></a></li><li><a href="{{.Root}}assets/Muhammad-Mahmudov-CV-{{.Lang}}.pdf"><b>{{t "Résumé" "Резюме"}}</b><span>PDF</span></a></li></ul></footer>
 <!-- The sso-auth section starts inside the sticky screen; without the morph it goes after it. -->
 <script>if(innerWidth<1024||matchMedia('(prefers-reduced-motion: reduce)').matches)document.getElementById('flat').replaceWith(document.getElementById('sso-auth'))</script>
-<script src="{{.Root}}assets/site.js"></script>
+<script src="{{asset "site.js"}}"></script>
 {{end}}
 {{define "flow"}}<div class="flow" aria-hidden="true"><div class="fx chat"><h3>{{t "Chat" "Чат"}}<small>{{t "a Telegram group" "группа в Telegram"}}</small></h3><div class="msgs"></div></div>
 <div class="fx queue"><h3>{{t "Queue" "Очередь"}}<small>{{t "rows in PostgreSQL" "строки в PostgreSQL"}}</small></h3><div class="slots"><i></i><i></i><i></i><i></i></div></div>
