@@ -1,0 +1,127 @@
+@font-face{font-family:Geist;src:url(fonts/geist-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/geist-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;src:url(fonts/geologica-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Geologica;src:url(fonts/geologica-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+:root{--forest:#0d5445;--pine:#14705c;--mint:#93f2c8;--ice:#ebfff6;--sage:#bce3d3;--ink:#083a30;--font:Geist;--pad:40px;--rule:rgb(188 227 211/.38)}
+*{box-sizing:border-box}
+html{background:var(--forest);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--forest);color:var(--ice);font:400 18px/1.5 var(--font),system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;border:0;border-radius:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px;top:8px;z-index:5;padding:8px 16px;background:var(--mint);color:var(--ink)}
+.skip:focus{left:8px}
+
+/* First screen: every lane is a processor, the name occupies two of them. */
+.hero{--size:min(11.4vw,18.6svh,208px);display:flex;flex-direction:column;min-height:100svh}
+.top{display:flex;align-items:center;gap:40px;min-height:88px;padding:0 128px 0 var(--pad)}
+.top a{margin-left:auto;padding:8px 0}
+.lanes{position:relative;flex:1;display:flex;flex-direction:column}
+.lanes h1{flex:2;display:flex;flex-direction:column;font-size:inherit}
+.lane{position:relative;flex:1;display:flex;align-items:center;min-height:calc(var(--size)*1.08);padding-left:var(--pad);border-top:1px solid var(--rule);font-size:var(--size);font-weight:600;line-height:1;letter-spacing:-.04em}
+.lane b{font-weight:600;margin-left:-.05em}
+.lane i{display:inline-block;width:0;height:1ex}
+.lane{align-items:baseline}
+.lane::before{content:"";width:0;height:50%}
+.lane.phone{display:none}
+.lanes canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+.lanes h1 b{position:relative;z-index:1;pointer-events:none}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:24px 64px;min-height:120px;padding:24px var(--pad);border-top:1px solid var(--rule)}
+.spawn{display:flex;align-items:center;gap:24px}
+.spawn p{max-width:26em;font-size:17px;line-height:1.4;color:var(--sage);min-height:2.8em}
+.spawn button{flex:none;min-height:56px;padding:8px 24px;background:var(--mint);color:var(--ink);font-weight:600;transition:background-color .18s}
+.spawn button:hover{background:var(--ice)}
+.spawn button:active{background:var(--sage)}
+.hero-links{display:flex;gap:24px;white-space:nowrap}
+.hero-links a{padding:8px 0}
+
+.about{display:grid;gap:40px;padding:168px var(--pad);background:var(--ice);color:var(--ink);font-size:clamp(24px,2.9vw,48px);line-height:1.28;letter-spacing:-.025em;font-weight:500}
+.about p{max-width:26em}
+.about :focus-visible,.contacts :focus-visible{outline-color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:.3em;padding:0 .4em;border-radius:.25em;background:var(--mint);text-decoration:none;white-space:nowrap;line-height:1.2;transition:background-color .18s,color .18s}
+.tag svg{width:.8em;height:.8em}
+.tag:hover{background:var(--forest);color:var(--ice)}
+
+.tech{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:64px;padding:168px var(--pad)}
+.tech h2{font-size:clamp(40px,5vw,88px)}
+.tech-head{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.tech-info h3,.tiles h3{font-size:40px;margin-bottom:16px}
+.tech-info p{max-width:30em;min-height:6em}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding:1px;background:var(--rule);align-self:start}
+.tiles li{background:var(--forest)}
+.tiles button{display:grid;place-items:center;width:100%;aspect-ratio:1;background:none;transition:background-color .18s,color .18s}
+.tiles button:focus-visible{outline-offset:-8px}
+.tiles svg{width:34%;height:34%}
+.tiles li:first-child svg{width:50%;height:50%}
+.word{font-size:clamp(24px,2.7vw,48px);font-weight:600;letter-spacing:-.05em}
+.tiles [aria-pressed=true]{background:var(--mint);color:var(--ink)}
+.tiles [aria-pressed=true]:focus-visible{outline-color:var(--ink)}
+.js .tiles li>div{display:none}
+.tiles li>div{padding:16px}
+
+.contacts{padding:104px var(--pad) 40px;background:var(--mint);color:var(--ink)}
+.contacts h2{font-size:clamp(48px,8vw,128px);margin-bottom:40px}
+.mail{display:inline-block;font-size:clamp(24px,3.4vw,56px);font-weight:500;letter-spacing:-.03em;line-height:1.2}
+.contact-links{margin-top:104px;border-top:1px solid var(--ink)}
+.contact-links a{display:flex;justify-content:space-between;align-items:center;min-height:64px;border-bottom:1px solid var(--ink);font-size:24px;font-weight:500;letter-spacing:-.02em;text-decoration:none;transition:background-color .18s,color .18s,padding .18s}
+.contact-links a:hover{background:var(--ink);color:var(--ice);padding-inline:16px}
+.contact-links span{font-size:18px;font-weight:400;letter-spacing:0}
+.foot-nav ul{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:64px}
+.foot-nav a{display:inline-block;padding:8px 0}
+
+/* Menu: a stack of bars that spreads into rows. */
+.menu-button{position:fixed;right:24px;top:16px;z-index:3;display:grid;place-items:center;width:56px;height:56px;padding:0;background:var(--mint);color:var(--ink);transition:background-color .18s}
+.menu-button:hover{background:var(--ice)}
+.menu-button:focus-visible{outline-color:var(--ice);box-shadow:0 0 0 3px var(--ink)}
+.stack{position:relative;width:32px;height:24px}
+.stack i{position:absolute;right:0;height:4px;background:currentColor;transform-origin:center}
+.stack i:nth-child(1){top:0;width:20px}
+.stack i:nth-child(2){top:6.6px;width:32px}
+.stack i:nth-child(3){top:13.3px;width:32px}
+.stack i:nth-child(4){top:20px;width:12px}
+.menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:88px 0 0;background:var(--forest);color:var(--ice);overflow:auto}
+.menu::backdrop{background:none}
+@supports (backdrop-filter:blur(1px)){.menu{background:rgb(13 84 69/.8);backdrop-filter:blur(16px)}}
+.menu[open]{display:flex;flex-direction:column}
+.menu nav{flex:1;display:flex}
+.menu ul{flex:1;display:flex;flex-direction:column;gap:8px}
+.menu li{position:relative;flex:1;min-height:72px}
+.menu li::before{content:"";position:absolute;inset:0}
+.menu li a{position:relative;display:flex;align-items:center;height:100%;padding:0 var(--pad);background:var(--pine);font-size:min(9vw,13svh,136px);font-weight:600;letter-spacing:-.04em;line-height:1;text-decoration:none;transition:background-color .18s,color .18s}
+.menu li a:hover,.menu li a:focus-visible,.menu li [aria-current]{background:var(--mint);color:var(--ink)}
+.menu li a:focus-visible{outline-color:var(--ink);outline-offset:-8px}
+.menu li [aria-current]:not(:hover):not(:focus-visible){background:var(--ice)}
+.menu-foot{display:flex;flex-wrap:wrap;gap:0 40px;padding:24px var(--pad)}
+.menu-foot a{padding:8px 0}
+
+@media (max-width:1100px){
+.spawn{flex-direction:column;align-items:flex-start;gap:16px}
+.tech{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:104px}
+.about{padding-block:104px}
+}
+/* Phone: the name takes two lanes without bars competing for its width, four more lanes sit below. */
+@media (max-width:700px){
+:root{--pad:16px}
+.hero{--size:min(17.6vw,96px)}
+.top{min-height:88px;padding-right:96px;line-height:1.3;gap:16px;font-size:17px}
+.lanes h1{flex:none}
+.lanes h1 .lane{flex:none}
+.lanes>.lane{min-height:56px;font-size:min(15vw,72px)}
+.lane.phone{display:flex}
+.bottom{flex-direction:column;align-items:stretch;padding-block:16px 24px;gap:8px}
+.spawn button{width:100%}
+.spawn{align-items:stretch;gap:8px}
+.hero-links{justify-content:space-between}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.word{font-size:32px}
+.contact-links{margin-top:64px}
+.menu-button{right:16px}
+.menu li a{font-size:min(13vw,9svh)}
+.menu-foot{gap:0 24px;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

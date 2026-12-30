@@ -1,33 +1,34 @@
-{{define "title"}}{{t "Muhammad Mahmudov, Go backend developer" "Мухаммад Махмудов, Go backend-разработчик"}}{{end}}
+{{define "title"}}{{t "Muhammad Mahmudov, Junior Go Developer" "Мухаммад Махмудов, Junior Go Developer"}}{{end}}
 {{define "content"}}
-<section class="hero">
-<h1>{{t "Muhammad Mahmudov" "Мухаммад Махмудов"}}<br>{{t "Go backend developer" "Go-разработчик"}}</h1>
-<div class="split">
-<p class="lead">{{t "I build Go services that keep working when something fails, and send patches to open-source infrastructure projects." "Пишу на Go сервисы, которые продолжают работать, когда что-то падает, и отправляю патчи в открытые инфраструктурные проекты."}}</p>
-<dl class="facts">
-<div><dt>{{t "Looking for" "Ищу"}}</dt><dd>{{t "Junior Go role, remote or with relocation" "Junior Go, удалённо или с переездом"}}</dd></div>
-<div><dt>{{t "Based in" "Живу"}}</dt><dd>{{t "Dushanbe, Tajikistan (UTC+5)" "Душанбе, Таджикистан (UTC+5)"}}</dd></div>
-<div><dt>{{t "Speaks" "Языки"}}</dt><dd>{{t "Tajik, Russian, conversational English" "Таджикский, русский, разговорный английский"}}</dd></div>
-</dl>
+<section class="hero" id="scheduler">
+<p class="top"><span>Junior Go Developer, {{t "Dushanbe" "Душанбе"}}</span><a href="{{.Alt}}" lang="{{t "ru" "en"}}" hreflang="{{t "ru" "en"}}">{{t "Русский" "English"}}</a></p>
+<div class="lanes">
+<h1><span class="lane"><b>{{t "Muhammad" "Мухаммад"}}</b><i></i></span> <span class="lane"><b>{{t "Mahmudov" "Махмудов"}}</b><i></i></span></h1>
+<div class="lane"><i></i></div><div class="lane"><i></i></div><div class="lane phone"><i></i></div><div class="lane phone"><i></i></div>
+<canvas aria-hidden="true"></canvas>
 </div>
-<p class="actions"><a class="button" href="{{.Root}}assets/Muhammad-Mahmudov-CV-{{.Lang}}.pdf" download>{{t "Download CV" "Скачать резюме"}}</a><a class="link" href="portfolio.html">{{t "See the portfolio" "Смотреть проекты"}}</a></p>
+<div class="bottom">
+<div class="spawn"><button type="button" id="spawn" hidden>{{t "Start 8 goroutines" "Запустить 8 горутин"}}</button>
+<p id="spawn-note" aria-live="polite" data-done="{{t "Lane {lane} created 8 goroutines, idle lanes took {stolen} of them." "Дорожка {lane} создала 8 горутин, свободные забрали {stolen}."}}">{{t "Four processors of the Go scheduler. One creates the work, idle ones steal it." "Так работает планировщик Go: один процессор создаёт горутины, свободные забирают их себе."}}</p></div>
+<p class="hero-links"><a href="https://t.me/ibnmahmud08">Telegram</a><a href="https://github.com/MahmudovMZ">GitHub</a><a href="{{.Root}}assets/Muhammad-Mahmudov-CV-{{.Lang}}.pdf" download>{{t "CV, PDF" "Резюме, PDF"}}</a></p>
+</div>
 </section>
-<section>
-<h2>{{t "Open source" "Открытый код"}}</h2>
-{{template "pull-requests" .}}
+
+<section class="about">
+<p>{{t "I write Go. At Visor I work on the offline service of a business system: CRM, stock, point of sale. I also built its installer." "Пишу на Go. В Visor работаю над офлайн-сервисом системы для бизнеса: CRM, склад, касса. Собрал для него установщик."}}</p>
+<p>{{t "I made" "Сделал"}} <a class="tag" href="portfolio.html#sso-auth">{{template "icon-go" .}}sso-auth</a>{{t ", so that registration and login do not have to be rewritten for every service." ", чтобы не писать регистрацию и вход заново в каждом сервисе."}} {{t "Now I am building" "Сейчас делаю"}} <a class="tag" href="portfolio.html#faizapp">{{template "icon-telegram" .}}faizapp</a>{{t ", a bot that collects and counts photo reports." ", бота, который принимает и считает фотоотчёты."}}</p>
+<p>{{t "I also send patches to" "Отправляю патчи в"}} <a class="tag" href="opensource.html">{{template "icon-githubactions" .}}open source</a>{{t ": two are merged into kumo, an AWS emulator." ": два приняты в kumo, эмулятор AWS."}}</p>
 </section>
-<section>
-<div class="split end"><h2>sso-auth</h2><p>{{t "My open-source Go library for registration and login. Pick a request and watch where it goes." "Моя открытая библиотека на Go для регистрации и входа. Выберите запрос и посмотрите, куда он дойдёт."}}</p></div>
-{{template "login-route" .}}
-<p><a class="link" href="portfolio.html#sso-auth">{{t "How it is built" "Как устроена"}}</a></p>
-</section>
-<section class="split">
-<h2>faizapp</h2>
-<div><p class="lead">{{t "A Telegram bot that collects photo reports from field teams, counts them and sends daily reports on schedule. If a worker stops halfway, the photo is picked up by another one." "Telegram-бот, который собирает фотоотчёты полевых команд, считает их и по расписанию отправляет дневные отчёты. Если воркер упал на полпути, фото подхватит другой."}}</p>
-<p><a class="link" href="portfolio.html#faizapp">{{t "What works and what is next" "Что готово и что дальше"}}</a></p></div>
-</section>
-<section>
-<h2>{{t "Experience" "Опыт"}}</h2>
-<div class="rows"><div class="row"><span>{{t "Since June 2026" "С июня 2026"}}</span><b>Visor</b><p>{{t "Junior Go developer. Offline service of a business system: Windows installer, background services, release delivery." "Junior Go-разработчик. Офлайн-сервис бизнес-системы: установщик для Windows, фоновые службы, доставка релизов."}}</p></div></div>
+
+<section class="tech" id="tech">
+<div class="tech-head"><h2>{{t "What I use and where" "Чем пользуюсь и где"}}</h2><div class="tech-info" id="tech-info" aria-live="polite"></div></div>
+<ul class="tiles">
+<li><button type="button">{{template "icon-go" .}}<span class="hidden">Go</span></button><div><h3>Go</h3><p><a href="portfolio.html#sso-auth">sso-auth</a> {{t "is a Go library," "написан как библиотека,"}} <a href="portfolio.html#faizapp">faizapp</a> {{t "is a Go service. At Visor: the offline service and its installer." "как сервис. В Visor: офлайн-сервис и установщик."}}</p></div></li>
+<li><button type="button">{{template "icon-postgresql" .}}<span class="hidden">PostgreSQL</span></button><div><h3>PostgreSQL</h3><p>{{t "In" "В"}} <a href="portfolio.html#faizapp">faizapp</a> {{t "every photo is saved as a row before processing. Workers claim jobs with SKIP LOCKED." "каждое фото сначала становится строкой в базе. Воркеры берут задачи через SKIP LOCKED."}}</p></div></li>
+<li><button type="button">{{template "icon-jsonwebtokens" .}}<span class="hidden">JWT</span></button><div><h3>JWT</h3><p><a href="portfolio.html#sso-auth">sso-auth</a> {{t "signs a token with HS256 after a successful login. It is valid for 24 hours." "после входа подписывает токен HS256. Он действует 24 часа."}}</p></div></li>
+<li><button type="button"><span class="word">bcrypt</span></button><div><h3>bcrypt</h3><p><a href="portfolio.html#sso-auth">sso-auth</a> {{t "stores password hashes only and refuses passwords over 72 bytes, the bcrypt limit." "хранит только хеши и не принимает пароли длиннее 72 байт: это предел bcrypt."}}</p></div></li>
+<li><button type="button">{{template "icon-telegram" .}}<span class="hidden">Telegram Bot API</span></button><div><h3>Telegram Bot API</h3><p><a href="portfolio.html#faizapp">faizapp</a> {{t "collects photos from Telegram groups and sends daily reports on schedule." "собирает фото из групп Telegram и по расписанию отправляет дневные отчёты."}}</p></div></li>
+<li><button type="button">{{template "icon-githubactions" .}}<span class="hidden">GitHub Actions</span></button><div><h3>GitHub Actions</h3><p>{{t "In" "В"}} <a href="portfolio.html#sso-auth">sso-auth</a> {{t "every pull request runs tests with the race detector, vet and govulncheck. Coverage below 70% fails the build." "каждый PR проходит тесты с race detector, vet и govulncheck. При покрытии ниже 70% сборка падает."}}</p></div></li>
+</ul>
 </section>
 {{end}}
